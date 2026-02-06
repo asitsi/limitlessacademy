@@ -236,6 +236,12 @@ body {
   height: 600px!important;
   object-fit: cover!important;
 }
+
+.potfolio-video {
+  max-height: 60vh; /* Ensure video height doesn't exceed 60% of viewport height */
+  width: 100%; /* Set video width to 100% */
+  object-fit: cover; /* Optional: makes the video cover the container properly */
+}
  
 .potfolio-image {
   width: 100% !important;
