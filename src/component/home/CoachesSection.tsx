@@ -6,13 +6,6 @@ const coaches = [
     copy: "Builds match temperament, not just cover drives. Known for turning nervous under-14s into players who back themselves in the final over.",
     tags: ["Batting", "Match mindset", "Corporate players"],
   },
-  {
-    initials: "AS",
-    name: "Akash Sir",
-    role: "Senior Coach - Pace & Fielding",
-    copy: "Runs the bowling and fielding programs. Sharp eye for action correction, and the reason our seamers keep their lines under pressure.",
-    tags: ["Fast bowling", "Fielding", "Fitness"],
-  },
 ];
 
 export default function CoachesSection() {
