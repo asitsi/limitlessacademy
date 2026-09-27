@@ -1,10 +1,14 @@
 import type { MetadataRoute } from 'next'
- 
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = 'https://www.limitlesscricketacademy.com'
+
   return [
     {
-      url: 'https://www.limitlesscricketacademy.com',
+      url: baseUrl,
       lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 1,
     },
   ]
 }

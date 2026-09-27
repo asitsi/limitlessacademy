@@ -21,7 +21,7 @@ const Contactus = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false)
 
-  const scriptUrl = 'https://script.google.com/macros/s/AKfycbxcDEDy4LwmJUnh_ko22jxUYlEtGGr6NOlRQe2AxMIoHLo_0lHpNR7v2J1_Fwn4Bf0x/exec';
+  const scriptUrl = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
 
   const validateForm = () => {
     if (!form.inputName) return 'Name is required';
@@ -44,6 +44,12 @@ const Contactus = () => {
     }
 
     setLoading(true);
+
+    if (!scriptUrl) {
+      setError('Google Sheet submission URL is not configured.');
+      setLoading(false);
+      return;
+    }
 
     const formData = new FormData();
     Object.keys(form).forEach((key) => {
@@ -143,7 +149,7 @@ const Contactus = () => {
                     />
                   </svg>
                 }
-                onClick={handleForm}
+                onPress={handleForm}
               >
                 Contact Now
               </Button>
@@ -176,4 +182,3 @@ const Contactus = () => {
 }
 
 export default Contactus;
-

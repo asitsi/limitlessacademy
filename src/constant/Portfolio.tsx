@@ -37,7 +37,7 @@ const Portfolio = () => {
         {isFetchingImages && (
           <p className='my-4 text-base text-foreground/70'>Loading images...</p>
         )}
-        {!isFetchingImages && imagesError && (
+        {/* {!isFetchingImages && imagesError && (
           <div className='my-4 rounded-md border border-red-500/30 bg-red-500/10 p-4'>
             <p className='text-red-500'>{imagesError}</p>
             <button
@@ -47,7 +47,7 @@ const Portfolio = () => {
               Retry
             </button>
           </div>
-        )}
+        )} */}
         <div className="image-grid">
           {(images.length > 0 ? images : Data).map((elem, index) => {
             const { imageUrl } = elem;

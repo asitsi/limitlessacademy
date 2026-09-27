@@ -3,7 +3,7 @@ import React from 'react';
 import styles from '@/styles/Testimonial.module.css';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Image } from "@nextui-org/image";
+import { Image } from "@nextui-org/react";
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';

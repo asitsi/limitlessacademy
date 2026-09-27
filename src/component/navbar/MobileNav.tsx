@@ -7,7 +7,7 @@ export default function MobileNav({ scrollToComponent, componentOneRef, componen
     const [active, setActive] = React.useState('');
 
     return (
-        <Navbar position="sticky" disableAnimation isMenuOpen={isMenuOpen} onMenuOpenChange={setIsMenuOpen} isBordered className="lg:hidden bg-transparent backdrop-saturate-none data-[menu-open=true]:backdrop-filter-none backdrop-filter-none top-0 z-50 text-foreground" >
+        <Navbar position="sticky" isMenuOpen={isMenuOpen} onMenuOpenChange={setIsMenuOpen} isBordered className="lg:hidden bg-transparent backdrop-saturate-none data-[menu-open=true]:backdrop-filter-none backdrop-filter-none top-0 z-50 text-foreground" >
             <NavbarBrand>
                 <AcmeLogo />
             </NavbarBrand>
