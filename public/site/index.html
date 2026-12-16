@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Limitless Cricket Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE  confident academy, launch-night polish; numbers stated plainly
+   IDEA   a stadium scoreboard at night: lit panels in a dark ground, gold for what is earned
+   PICTURE the crest and a batsman under purple floodlight; gear drawn as lit objects
+   COLOUR obsidian ground, amethyst light, brushed gold for actions and achievements
+   TYPE   Archivo expanded for headlines, Geist for UI, Geist Mono tabular for figures */
+:root{color-scheme:dark;--ob:#09070e;--ob2:#110e18;--ob3:#1a1524;--pan:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--ink:#f4f1f8;--mut:#a9a2b8;--am:#8a3cff;--am2:#c39bff;--gold:#d8b26a;--gold2:#f3dca4;--goldink:#1b1306;--ok:#62d6a0;--bad:#ff8686;--hd:'Archivo','Arial Black',system-ui,sans-serif;--ui:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--ob);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--hd);font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}h3{font-size:19px;font-weight:700;font-stretch:112%}
+p{margin:0}a{color:var(--am2)}.num,td.n,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px,env(safe-area-inset-right,0px))}.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2);background:var(--pan);color:var(--ink);font:600 15px var(--ui);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--am2)}.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--goldink);border-color:transparent}.btn.gold:hover{filter:brightness(1.07)}.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(10px)}
+input,select,textarea{font:16px var(--ui);color:var(--ink);background:var(--ob2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:96px;resize:vertical}label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%}th{font:500 13px var(--ui);color:var(--mut);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}td{padding:11px 12px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px 3px 8.5em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut);font:500 13px var(--ui)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+.scroll{overflow-x:auto}.preview{font-size:13px;color:var(--gold2);opacity:.85}
+[hidden]{display:none!important}
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.64,1)}
+main[data-view]:not([hidden]){animation:viewIn .5s var(--ease)}
+@keyframes viewIn{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+.glass{transition:transform .4s var(--ease),border-color .25s,box-shadow .4s var(--ease)}
+.card.glass:hover,.rw:hover,.plan:hover{transform:translateY(-3px);box-shadow:0 22px 44px -24px rgba(138,60,255,.55);border-color:var(--line2)}
+.btn{transition:transform .25s var(--spring),filter .2s,border-color .2s,background .2s}.btn:active{transform:scale(.95)}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--mut);font:600 14px var(--ui);min-height:36px;padding:0 14px;border-radius:9px;cursor:pointer;transition:color .3s var(--ease);white-space:nowrap}
+.seg button[aria-pressed=true]{color:var(--ink)}
+.seg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));border-radius:9px;background:rgba(255,255,255,.15);box-shadow:0 3px 12px rgba(0,0,0,.35);transform:translateX(calc(var(--i,0)*100%));transition:transform .5s var(--spring),background .3s}
+.seg.st[data-v=paid] i{background:rgba(98,214,160,.28)}.seg.st[data-v=late] i{background:rgba(255,134,134,.28)}.seg.st[data-v=due] i{background:rgba(243,220,164,.22)}
+.tick{display:inline-block;animation:tick .5s var(--spring)}@keyframes tick{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(9,7,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px) 10px}
+.top .wrap{display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.brand img{width:40px;height:47px}.brand b{font:800 15px var(--hd);font-stretch:118%;line-height:1}.brand span{display:block;font:500 11px var(--ui);color:var(--mut);letter-spacing:.02em}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:500;padding:9px 11px;border-radius:999px}.nav a:hover,.nav a[aria-current]{color:var(--ink);background:var(--pan)}
+.top .btn{flex:none}
+@media(max-width:860px){.top .wrap{flex-wrap:wrap}.nav{order:3;flex-basis:100%;margin:0 -6px}.top .btn{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><img src="/site/crest.webp" alt=""><div><b>LIMITLESS</b><span>Cricket Academy · Pune</span></div></a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#stats">Player Stats</a><a href="#scorecards">Match Scorecards</a><a href="#rankings">Rankings</a><a href="#rewards">Rewards</a><a href="#shop">Shop</a><a href="#fees">Fees</a><a href="#locations">Locations</a><a href="#coaching">Coaching</a><a href="#coach" id="coachLink" hidden>Coach desk</a>
+  </nav>
+  <a class="btn gold sm" href="#trial">Book a Trial</a>
+</div></header>
+<div id="sysmsg" class="preview" style="text-align:center;padding:8px 16px;background:var(--ob2)" hidden></div>
+
+<!-- ================= HOME ================= -->
+<style>
+.hero{position:relative;overflow:hidden;background:var(--ob);min-height:min(640px,86vh);display:grid;align-items:end}
+.hero .ph{position:absolute;inset:0;background:url(/site/hero.jpg) 70% 30%/cover no-repeat}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ob) 8%,rgba(9,7,14,.85) 38%,rgba(9,7,14,.1) 75%),linear-gradient(0deg,var(--ob) 2%,transparent 40%)}
+.sweep{position:absolute;inset:-20% -40%;background:radial-gradient(40% 55% at 50% 50%,rgba(138,60,255,.42),transparent 70%);mix-blend-mode:screen;animation:sweep 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sweep{from{transform:translateX(-28%)}to{transform:translateX(22%)}}
+.hero .in{position:relative;z-index:1;padding:clamp(60px,10vw,120px) max(5vw,16px) 36px;max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(40px,7vw,84px);font-weight:900;max-width:9.5em}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#ddd6e8;max-width:34em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.cta .lnk{color:var(--ink);font-weight:600;margin-left:6px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px;max-width:820px}
+.path{padding:16px 18px;display:grid;gap:10px}.path b{font-size:15px}.path .row{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.paths{grid-template-columns:1fr}.hero .ph{background-position:62% 20%}.hero .ph::after{background:linear-gradient(0deg,var(--ob) 30%,rgba(9,7,14,.55) 70%,rgba(9,7,14,.3))}}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tri .glass{padding:20px;display:flex;flex-direction:column;gap:14px}
+.k{font:600 13px var(--ui);color:var(--am2)}
+.score{display:grid;gap:6px}.score div{display:flex;justify-content:space-between;gap:10px;font-size:16px}.score .num{font-size:18px}
+.lead1{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;text-align:left;width:100%}
+.lead1:last-child{border-bottom:0}.lead1 .r{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--goldink);color:var(--gold2);font:600 13px var(--mono);border:1px solid rgba(216,178,106,.4)}
+.lead1 .nm{flex:1}.lead1 .nm small{display:block;color:var(--mut);font-size:13px}.lead1 .v{font:500 16px var(--mono)}
+.morelink{margin-top:auto;font-weight:600;font-size:15px;color:var(--gold2);background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:var(--ui)}
+@media(max-width:900px){.tri{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{padding:20px;display:flex;flex-direction:column;gap:10px}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sechead p{max-width:40em}
+</style>
+<main data-view="home">
+<section class="hero">
+  <div class="ph" role="img" aria-label="Limitless batsman in helmet with a bowler behind him"></div><div class="sweep"></div>
+  <div class="in">
+    <h1>Train. Play. See your progress.</h1>
+    <p class="lead">Find your training branch, book a trial, and follow every run, wicket, and milestone along the way.</p>
+    <div class="cta"><a class="btn gold" href="#trial">Book a Trial</a><a class="btn" href="#rankings">Explore Rankings</a><a class="lnk" href="#locations">Find a Location →</a></div>
+    <div class="paths">
+      <div class="glass path"><b>New to Limitless</b><span class="mut sm">Pick the branch nearest you and request a free trial session.</span><div class="row"><a class="btn sm" href="#locations">Find a branch</a><a class="btn sm" href="#trial">Request a trial</a></div></div>
+      <div class="glass path"><b>Already training with us</b><span class="mut sm">Open your scores, see where you rank and track your rewards.</span><div class="row"><a class="btn sm" href="#scorecards">Scores</a><a class="btn sm" href="#rankings">Rankings</a><a class="btn sm" href="#rewards">Rewards</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:28px"><div class="wrap">
+  <p class="preview" id="homePreview" hidden>Preview data: sample players and matches shown until the coach verifies real scorecards.</p>
+  <div class="tri" style="margin-top:12px">
+    <div class="glass"><span class="k">Latest Match</span><div id="hLatest"><p class="mut">Loading latest results…</p></div></div>
+    <div class="glass"><span class="k">No. 1 Players</span><div id="hTop"><p class="mut">Loading rankings…</p></div><button class="morelink" data-go="rankings">Full rankings →</button></div>
+    <div class="glass"><span class="k">Shaan’s Rewards</span><div id="hRewards"><p class="mut">Loading rewards…</p></div><button class="morelink" data-go="rewards">All rewards →</button></div>
+  </div>
+</div></section>
+<section class="band" style="background:var(--ob2)"><div class="wrap">
+  <div class="sechead"><div><h2>Train near you</h2><p class="mut" style="margin-top:10px">Three branches across Pimpri-Chinchwad. Monday to Friday sessions for ages 5 to 19, plus corporate players.</p></div><a class="btn" href="#locations">All locations</a></div>
+  <div class="cards" id="hBranches"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Coaching that follows the numbers</h2><p class="mut" style="margin-top:10px" id="hCoach"></p></div><a class="btn" href="#coaching">Programs and coaches</a></div>
+  <div class="cards" id="hPrograms"></div>
+</div></section>
+<section class="band" style="background:var(--ob2)"><div class="wrap">
+  <div class="sechead"><div><h2>Gear from the academy shop</h2><p class="mut" style="margin-top:10px">Bats, shoes, kit bags and academy kit, picked by our coaches.</p></div><a class="btn" href="#shop">Visit the shop</a></div>
+  <div class="cards" id="hShop"></div>
+</div></section>
+</main>
+
+<!-- ================= RANKINGS ================= -->
+<style>
+.view{min-height:60vh}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font:600 14.5px var(--ui);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--ob);border-color:var(--ink)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0 22px}
+.spot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px;margin-bottom:18px;position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:auto -10% -60% 40%;height:160%;background:radial-gradient(closest-side,rgba(138,60,255,.32),transparent);pointer-events:none}
+.spot .big1{font:900 clamp(64px,9vw,112px)/.9 var(--hd);font-stretch:125%;background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spot h3{font-size:clamp(24px,3.2vw,36px);font-stretch:118%}.spot .meas{font:500 clamp(30px,4vw,44px) var(--mono);text-align:right}.spot .meas small{display:block;font:500 13px var(--ui);color:var(--mut)}
+@media(max-width:640px){.spot{grid-template-columns:auto minmax(0,1fr)}.spot .meas{grid-column:1/-1;text-align:left}}
+.fade{animation:fade .28s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.rk td:first-child{width:56px;font:600 15px var(--mono);color:var(--gold2)}.rk tbody tr{cursor:pointer}.rk tbody tr:hover{background:var(--pan)}
+.pname{font-weight:600}.pname small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.lk{font-size:12px;color:var(--mut)}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media(max-width:960px){.twocol{grid-template-columns:1fr}}
+.rules{padding:20px}.rules dl{margin:12px 0 0;display:grid;gap:12px}.rules dt{font-weight:600}.rules dd{margin:2px 0 0;color:var(--mut);font-size:14px}
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:860px){.rec{grid-template-columns:1fr}}
+.linkbtn{background:none;border:0;color:var(--am2);font:600 14px var(--ui);cursor:pointer;padding:6px 0;min-height:32px}
+</style>
+<main data-view="rankings" class="view" hidden><section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Player Rankings</h2><p class="mut" style="margin-top:10px" id="refreshLine"></p></div><div class="tabs" role="tablist" id="modeTabs"><button class="tab" role="tab" data-mode="rank" aria-selected="true">Rankings</button><button class="tab" role="tab" data-mode="records" aria-selected="false">Records</button></div></div>
+  <p class="preview" data-prev hidden>Preview data: sample players and matches.</p>
+  <div id="rankMode">
+    <div class="tabs" role="tablist" id="rankTabs"></div>
+    <div class="filters" id="rankFilters"></div>
+    <div class="twocol"><div id="rankOut"></div>
+      <aside class="glass rules"><h3>How Points Work</h3><dl id="howPoints"></dl><p class="xs mut" style="margin-top:14px">Rankings count coach-verified matches only and update every two days. Junior players appear by name only with guardian permission.</p></aside></div>
+  </div>
+  <div id="recMode" hidden>
+    <div class="tabs" role="tablist" id="recTabs"><button class="tab" role="tab" data-rec="season" aria-selected="true">This Season</button><button class="tab" role="tab" data-rec="all" aria-selected="false">All Time</button></div>
+    <div class="rec fade" id="recOut" style="margin-top:20px"></div>
+  </div>
+</div></section></main>
+
+<!-- ================= PLAYER STATS ================= -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stats div{background:var(--ob2);padding:14px 16px}.stats b{display:block;font:500 26px var(--mono)}.stats span{font-size:13px;color:var(--mut)}
+.form5{display:flex;gap:6px;flex-wrap:wrap}.form5 span{font:500 14px var(--mono);padding:6px 10px;border-radius:8px;background:var(--pan);border:1px solid var(--line)}
+.form5 span.hi{border-color:var(--gold);color:var(--gold2)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.plist button{text-align:left;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit}
+.priv{border:1px dashed rgba(216,178,106,.45);border-radius:16px;padding:18px;display:grid;gap:12px}
+</style>
+<main data-view="stats" class="view" hidden><section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Player Stats</h2><p class="mut" style="margin-top:10px">Every verified run, wicket and catch. Open a player to see the matches behind the totals.</p></div>
+  <label style="width:min(320px,100%)">Search players<input id="pSearch" type="search" placeholder="Name, branch or age group"></label></div>
+  <p class="preview" data-prev hidden>Preview data: sample players and matches.</p>
+  <div class="plist" id="pList"></div>
+</div></section></main>
+
+<main data-view="player" class="view" hidden><section class="band"><div class="wrap" id="pOut"></div></section></main>
+
+<!-- ================= SCORECARDS ================= -->
+<main data-view="scorecards" class="view" hidden><section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Match Scorecards</h2><p class="mut" style="margin-top:10px">Fixtures and results by date, venue, age group and format. Academy figures are coach-verified.</p></div><button class="btn" data-form="scorecard">Submit a scorecard</button></div>
+  <p class="preview" data-prev hidden>Preview data: sample matches.</p>
+  <div class="filters" id="mFilters"></div>
+  <div id="mList"></div>
+</div></section></main>
+<main data-view="match" class="view" hidden><section class="band"><div class="wrap" id="matchOut"></div></section></main>
+
+<!-- ================= REWARDS ================= -->
+<style>
+.gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.rw{overflow:hidden;display:flex;flex-direction:column}
+.rw .art{aspect-ratio:16/10;background:radial-gradient(70% 80% at 50% 70%,rgba(138,60,255,.35),transparent 70%),linear-gradient(180deg,#15101f,#0b0910);display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.rw .art svg{width:58%;height:auto;max-height:82%}
+.rw .bd{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.badge{align-self:start;font:600 12px var(--ui);padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
+.badge.ap{color:var(--am2);border-color:rgba(195,155,255,.45)}.badge.aw{color:var(--goldink);background:var(--gold2);border-color:transparent}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--am),var(--gold));border-radius:99px}
+.rw .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+</style>
+<main data-view="rewards" class="view" hidden><section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Shaan’s Rewards</h2><p class="mut" style="margin-top:10px">Real gear for real milestones. Every reward is confirmed by Coach Shaan before it shows as awarded.</p></div>
+  <label style="width:min(320px,100%)">Show progress for<select id="rwPlayer"></select></label></div>
+  <div class="gear" id="rwOut"></div>
+</div></section></main>
+
+<!-- ================= SHOP ================= -->
+<main data-view="shop" class="view" hidden><section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Academy Shop</h2><p class="mut" style="margin-top:10px">Prices, sizes and stock appear once the academy confirms them. Online checkout opens after payments are set up; until then, send an enquiry and we will reply.</p></div></div>
+  <div id="shopOut" style="display:grid;gap:36px"></div>
+</div></section></main>
+
+<!-- ================= FEES ================= -->
+<style>
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 36px}
+.steps3 div{padding:18px;display:grid;gap:6px}.steps3 b{font:500 13px var(--mono);color:var(--gold2)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
+.plan{padding:22px;display:flex;flex-direction:column;gap:10px}
+.price{font:500 clamp(30px,4vw,38px)/1.1 var(--mono);letter-spacing:-.02em}.price small{font:500 14px var(--ui);color:var(--mut)}
+.save{font:600 13px var(--ui);color:var(--ok)}
+.rulesbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;overflow:hidden}
+.rulesbar div{padding:18px 20px;border-right:1px solid var(--line);display:grid;gap:4px}.rulesbar div:last-child{border:0}.rulesbar b{font-size:17px}
+@media(max-width:700px){.steps3,.rulesbar{grid-template-columns:1fr}.rulesbar div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<main data-view="fees" class="view" hidden><section class="band"><div class="wrap" style="max-width:1040px">
+  <h2>Simple monthly fees</h2><p class="mut" style="margin-top:10px;max-width:36em">Set up UPI AutoPay once and fees are paid on time every month. No cash, no chasing.</p>
+  <div class="steps3"><div class="glass"><b>Step 1</b><span>Choose your batch</span></div><div class="glass"><b>Step 2</b><span>Approve AutoPay once in GPay, PhonePe or Paytm</span></div><div class="glass"><b>Step 3</b><span>Fees pay themselves each month</span></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><h3 style="font-size:22px">Batches</h3><div class="seg" id="termSeg" style="--n:3" role="group" aria-label="Payment term"><i></i><button data-term="1" aria-pressed="true">Monthly</button><button data-term="3" aria-pressed="false">3 months</button><button data-term="6" aria-pressed="false">6 months</button></div></div>
+  <div class="plans" id="planOut"></div>
+  <div class="glass rulesbar" id="feeRules"></div>
+</div></section></main>
+
+<main data-view="join" class="view" hidden><section class="band"><div class="wrap" style="max-width:680px">
+  <h2>Join Limitless</h2><p class="mut" style="margin:10px 0 24px">Choose a batch and how you’d like to pay. The academy confirms your place on WhatsApp.</p>
+  <form id="joinForm" class="glass" style="padding:22px" novalidate>
+    <div class="fgrid">
+      <label>Parent or guardian name<input id="j_name" autocomplete="name"></label>
+      <label>Phone or WhatsApp<input id="j_phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <label>Player’s name<input id="j_player"></label>
+      <label>Age group<select id="j_age"></select></label>
+      <label>Branch<select id="j_branch"></select></label>
+      <label>Batch<select id="j_plan"></select></label>
+      <div class="full" style="display:grid;gap:8px"><span class="sm mut">How would you like to pay?</span><div class="seg" id="joinSeg" style="--n:3;justify-self:start"><i></i><button type="button" data-jterm="1" aria-pressed="true">Monthly</button><button type="button" data-jterm="3" aria-pressed="false">3 months</button><button type="button" data-jterm="6" aria-pressed="false">6 months</button></div><span class="sm num" id="j_amt"></span></div>
+      <label class="full" style="display:flex;gap:12px;align-items:flex-start;color:var(--ink)"><input id="j_agree" type="checkbox" style="width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--gold)"><span id="j_agreeText"></span></label>
+    </div>
+    <p class="err" id="j_err" role="alert" style="margin-top:12px"></p>
+    <button class="btn gold" style="margin-top:12px" id="j_btn">Join and continue</button>
+  </form>
+  <div id="joinDone" hidden></div>
+</div></section></main>
+
+<!-- ================= LOCATIONS ================= -->
+<main data-view="locations" class="view" hidden><section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Locations</h2><p class="mut" style="margin-top:10px">Choose a branch, check training times and book a trial there.</p></div></div>
+  <div class="cards" id="locOut"></div>
+  <div class="glass card" style="margin-top:24px;max-width:640px"><h3>Don’t see your area?</h3><p class="mut sm">Tell us where you would like to train. We use these requests to plan new batches.</p><div><button class="btn" data-form="area">Suggest an area</button></div></div>
+</div></section></main>
+
+<!-- ================= TRIAL ================= -->
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fgrid .full{grid-column:1/-1}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:42px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);cursor:pointer}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--gold)}
+.err{color:var(--bad);font-size:14px}.okbox{padding:24px;display:grid;gap:12px;border-color:rgba(216,178,106,.5)}
+.okbox .ref{font:500 28px var(--mono);color:var(--gold2)}
+</style>
+<main data-view="trial" class="view" hidden><section class="band"><div class="wrap" style="max-width:760px">
+  <h2>Book a Trial</h2><p class="mut" style="margin:10px 0 26px">One free session at the branch you choose. Send your details and the academy will confirm the session time.</p>
+  <form id="trialForm" class="glass" style="padding:22px" novalidate>
+    <div class="fgrid">
+      <label>Your name (parent, guardian or adult player)<input id="t_name" autocomplete="name" required></label>
+      <label>You are<select id="t_rel"><option>Parent or guardian</option><option>Adult player (18+)</option></select></label>
+      <label>Phone or WhatsApp<input id="t_phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label>Email (optional)<input id="t_email" type="email" autocomplete="email"></label>
+      <label>Player’s name<input id="t_player"></label>
+      <label>Age group<select id="t_age" required><option value="">Choose</option><option>Under 8</option><option>U10</option><option>U11</option><option>U12</option><option>U14</option><option>U16</option><option>U19</option><option>Adult / corporate</option></select></label>
+      <label>Cricket experience<select id="t_exp"><option>New to cricket</option><option>Plays for fun</option><option>School or club cricket</option><option>District level or above</option></select></label>
+      <label>Preferred location<select id="t_loc" required></select></label>
+      <div class="full"><label style="margin-bottom:8px">When can you come?</label><div class="chips" id="t_days"></div></div>
+      <label class="full">Anything we should know? (optional)<textarea id="t_note"></textarea></label>
+    </div>
+    <p class="err" id="t_err" role="alert" style="margin-top:12px"></p>
+    <button class="btn gold" style="margin-top:12px" id="t_btn">Send trial request</button>
+  </form>
+  <div id="trialDone" hidden></div>
+</div></section></main>
+
+<!-- ================= COACHING ================= -->
+<main data-view="coaching" class="view" hidden><section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Coaching</h2><p class="mut" style="margin-top:10px" id="coachCred"></p></div></div>
+  <div class="cards" id="progOut"></div>
+</div></section></main>
+
+<!-- ================= COACH DESK ================= -->
+<style>
+.ed{display:grid;gap:12px}.edrow{padding:16px;display:grid;gap:12px}
+.edgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.edgrid label.ck{display:flex;align-items:center;gap:8px;color:var(--ink)}.edgrid label.ck input{width:20px;min-height:0;height:20px}
+.perf input{min-height:38px;padding:6px 8px;font-size:15px}.perf td{padding:4px}
+.inb{padding:14px 16px;display:grid;gap:6px}
+</style>
+<main data-view="coach" class="view" hidden><section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Coach desk</h2><p class="mut" style="margin-top:10px">Verify scorecards, update players and academy details. Only coaches with edit access see this page.</p></div></div>
+  <div class="tabs" role="tablist" id="deskTabs"></div>
+  <div id="deskOut" style="margin-top:22px"></div>
+</div></section></main>
+
+<style>
+footer{border-top:1px solid var(--line);background:var(--ob)}
+.fgrid4{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:24px}@media(max-width:760px){.fgrid4{grid-template-columns:1fr 1fr}}
+footer a{display:block;color:var(--mut);text-decoration:none;padding:4px 0}footer a:hover{color:var(--ink)}
+.modal{animation:mfade .25s ease}.modal .box{animation:sheet .5s var(--spring)}@keyframes mfade{from{opacity:0}}@keyframes sheet{from{transform:translateY(28px) scale(.97);opacity:.5}to{transform:none;opacity:1}}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,3,9,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.modal .box{width:min(620px,100%);max-height:88vh;overflow:auto;padding:24px;background:var(--ob2);border:1px solid var(--line2);border-radius:20px}
+.reveal{position:relative;overflow:hidden;border-radius:18px;padding:28px;background:radial-gradient(80% 90% at 30% 10%,rgba(138,60,255,.5),transparent),linear-gradient(160deg,#1d1030,#0b0910);border:1px solid rgba(216,178,106,.5)}
+.reveal::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(243,220,164,.45) 50%,transparent 65%);transform:translateX(-100%);animation:shine 1.6s .25s ease-out forwards}
+@keyframes shine{to{transform:translateX(100%)}}
+.reveal .g{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1}}
+</style>
+<footer class="band"><div class="wrap fgrid4">
+  <div style="display:grid;gap:10px;align-content:start"><img src="/site/crest.webp" alt="Limitless Cricket Academy crest" style="width:72px"><p class="mut sm">Limitless Cricket Academy, Pune. Coaching, match play and player progress in one place.</p><p class="sm">Instagram <span class="mono">@limitlesscricket.academy</span></p></div>
+  <div><b class="sm">Players</b><a href="#stats">Player Stats</a><a href="#scorecards">Match Scorecards</a><a href="#rankings">Rankings</a><a href="#rewards">Rewards</a></div>
+  <div><b class="sm">Academy</b><a href="#locations">Locations</a><a href="#coaching">Coaching</a><a href="#shop">Shop</a><a href="#trial">Book a Trial</a><a href="#fees">Fees</a></div>
+  <div><b class="sm">Help</b><a href="#scorecards" data-form-link="scorecard">Submit a scorecard</a><a href="#coaching">Apply to coach</a><a href="https://www.instagram.com/limitlesscricket.academy/">Instagram</a></div>
+</div></footer>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box" id="mBox"></div></div>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(String(u||''))?esc(u):'';
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fdate=s=>{if(!s)return'';const [y,m,d]=String(s).slice(0,10).split('-').map(Number);if(!y)return esc(s);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const fstamp=s=>s?new Date(s).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+const ov=b=>Math.floor(b/6)+(b%6?'.'+(b%6):'');
+const toBalls=o=>{o=String(o||'').trim();if(!o)return 0;const [a,b]=o.split('.');return (+a||0)*6+Math.min(5,+b||0)};
+const AGES=['Under 8','U10','U11','U12','U14','U16','U19','Open','Corporate'];
+const ADULT=a=>a==='Open'||a==='Corporate';
+const DEF_PTS={run:1,b50:10,b100:25,wk:20,maiden:5,fiveFor:15,field:10,arMinBat:3,arMinBowl:3,activePts:5,activeMin:5};
+const DEF_FEE={dueDay:5,lateDay:10,pauseDay:15,d3:0,d6:0};
+const S={plans:[],fee:{...DEF_FEE},feeStatus:{},players:{},matches:[],branches:[],rewards:[],products:[],programs:[],P:{...DEF_PTS},meta:{},academy:{},inbox:[],priv:{},coach:false,uid:null,db:null,user:null,state:'loading'};
+let cur={view:'home',pid:null,mid:null,rtab:'batting',rmode:'rank',rec:'season',f:{age:'',branch:'',season:'',format:'',venue:''},mf:{age:'',venue:'',format:'',season:''},desk:'inbox',editMatch:null};
+
+/* ---------- calculations ---------- */
+function counted(){const lr=S.meta.lastRefresh;return S.matches.filter(m=>m.verified&&m.status!=='fixture'&&(!lr||(m.verifiedAt||'')<=lr))}
+function agg(ms){const P=S.P,A={};
+  for(const m of ms)for(const p of (m.perf||[])){if(!p.pid)continue;
+    const a=A[p.pid]||(A[p.pid]={pid:p.pid,m:0,inn:0,runs:0,outs:0,balls:0,hs:0,hsNO:false,ob:0,rc:0,wk:0,md:0,ct:0,st:0,ro:0,bat:0,bowl:0,fld:0,binn:0,best:null,fifties:0,hundreds:0,five:0,log:[]});
+    a.m++;const r=+p.runs||0,b=+p.balls||0,bat=b>0||r>0||!!p.out;
+    if(bat){a.inn++;a.runs+=r;a.balls+=b;if(p.out)a.outs++;if(r>a.hs||(r===a.hs&&!p.out)){a.hs=r;a.hsNO=!p.out}
+      if(r>=100)a.hundreds++;else if(r>=50)a.fifties++;a.bat+=r*P.run+(r>=100?P.b100:r>=50?P.b50:0)}
+    const ob=+p.ob||0,w=+p.wk||0,rc=+p.rc||0,md=+p.md||0;
+    if(ob>0){a.binn++;a.ob+=ob;a.rc+=rc;a.wk+=w;a.md+=md;a.bowl+=w*P.wk+md*P.maiden+(w>=5?P.fiveFor:0);if(w>=5)a.five++;if(!a.best||w>a.best.w||(w===a.best.w&&rc<a.best.r))a.best={w,r:rc}}
+    const ct=+p.ct||0,st=+p.st||0,ro=+p.ro||0;a.ct+=ct;a.st+=st;a.ro+=ro;a.fld+=(ct+st+ro)*P.field;
+    a.log.push({mid:m.id,date:m.date,venue:m.venue,r,b,out:!!p.out,bat,w,rc,ob,f:ct+st+ro})}
+  return A}
+const avg=a=>a.outs?(a.runs/a.outs).toFixed(2):(a.inn?'—':'—');
+const sr=a=>a.balls?(a.runs/a.balls*100).toFixed(1):'—';
+const econ=a=>a.ob?(a.rc/(a.ob/6)).toFixed(2):'—';
+const best=a=>a.best?a.best.w+'/'+a.best.r:'—';
+function pname(pid,withMeta){const p=S.players[pid];if(!p)return '<span class="pname">Removed player</span>';
+  const shown=ADULT(p.ageGroup)||p.publicOk||S.coach;const nm=shown?esc(p.name):'Academy player';
+  const lock=!ADULT(p.ageGroup)&&!p.publicOk?(S.coach?' <span class="lk">(not public yet)</span>':''):'';
+  return `<span class="pname">${nm}${lock}${withMeta?`<small>${esc(p.ageGroup||'')} · ${esc(p.branch||'')}</small>`:''}</span>`}
+const pShown=pid=>{const p=S.players[pid];return p&&(ADULT(p.ageGroup)||p.publicOk)};
+const seasons=()=>[...new Set(S.matches.map(m=>String(m.date||'').slice(0,4)).filter(Boolean))].sort().reverse();
+const uniq=k=>[...new Set(S.matches.map(m=>m[k]).filter(Boolean))].sort();
+
+function matchFilter(f){return m=>(!f.season||String(m.date).startsWith(f.season))&&(!f.format||m.format===f.format)&&(!f.venue||m.venue===f.venue)}
+function playerFilter(f){return pid=>{const p=S.players[pid];return p&&(!f.age||p.ageGroup===f.age)&&(!f.branch||p.branch===f.branch)}}
+
+const BOARDS={
+ batting:{label:'Batting',unit:'pts',calc(f){const A=agg(counted().filter(matchFilter(f)));return Object.values(A).filter(a=>a.inn&&playerFilter(f)(a.pid)).map(a=>({pid:a.pid,v:a.bat,sub:`${a.runs} runs · ${a.inn} inns · HS ${a.hs}${a.hsNO?'*':''}`,a})).sort((x,y)=>y.v-x.v)}},
+ bowling:{label:'Bowling',unit:'pts',calc(f){const A=agg(counted().filter(matchFilter(f)));return Object.values(A).filter(a=>a.binn&&playerFilter(f)(a.pid)).map(a=>({pid:a.pid,v:a.bowl,sub:`${a.wk} wkts · econ ${econ(a)} · best ${best(a)}`,a})).sort((x,y)=>y.v-x.v)}},
+ allround:{label:'All-Rounders',unit:'pct',calc(f){const ms=counted().filter(matchFilter(f)),g={};for(const m of ms)(g[(m.ageGroup||'')+'|'+(m.format||'')]??=[]).push(m);const out=[];
+   for(const [key,list] of Object.entries(g)){const A=Object.values(agg(list));const bat=A.filter(a=>a.inn),bowl=A.filter(a=>a.binn);
+     const pct=(arr,a,k)=>{let lo=0,eq=0;for(const x of arr){if(x[k]<a[k])lo++;else if(x[k]===a[k])eq++}return (lo+eq/2)/arr.length*100};
+     for(const a of A){if(a.inn<S.P.arMinBat||a.binn<S.P.arMinBowl||!playerFilter(f)(a.pid))continue;const bp=pct(bat,a,'bat'),wp=pct(bowl,a,'bowl');
+       out.push({pid:a.pid,v:Math.round((bp+wp)/2),sub:`${esc(key.replace('|',' · '))} · batting ${Math.round(bp)} · bowling ${Math.round(wp)}`,a,bp,wp})}}
+   return out.sort((x,y)=>y.v-x.v)}},
+ fielding:{label:'Fielding',unit:'pts',calc(f){const A=agg(counted().filter(matchFilter(f)));return Object.values(A).filter(a=>a.fld&&playerFilter(f)(a.pid)).map(a=>({pid:a.pid,v:a.fld,sub:`${a.ct} ct · ${a.st} st · ${a.ro} run-outs`,a})).sort((x,y)=>y.v-x.v)}},
+ fit:{label:'Most Fit',unit:'/100',playerOnly:true,calc(f){return Object.entries(S.players).filter(([id,p])=>p.fit&&playerFilter(f)(id)).map(([id,p])=>{const c=k=>Math.max(0,Math.min(25,+p.fit[k]||0));const v=c('speed')+c('agility')+c('endurance')+c('movement');return {pid:id,v,sub:`Speed ${c('speed')} · Agility ${c('agility')} · Endurance ${c('endurance')} · Movement ${c('movement')}`}}).sort((x,y)=>y.v-x.v)}},
+ active:{label:'Most Active',unit:'rate',playerOnly:true,calc(f){return Object.entries(S.players).filter(([id,p])=>p.att&&+p.att.scheduled>=S.P.activeMin&&playerFilter(f)(id)).map(([id,p])=>{const at=+p.att.attended||0,sc=+p.att.scheduled||1;return {pid:id,v:Math.round(at/sc*100),pts:at*S.P.activePts,sub:`${at} of ${sc} sessions · ${at*S.P.activePts} pts · ${esc(p.att.period||'')}`}}).sort((x,y)=>y.v-x.v||y.pts-x.pts)}}
+};
+const fmtV=(b,r)=>b==='allround'?r.v+'<small> pct</small>':b==='fit'?r.v+'<small>/100</small>':b==='active'?r.v+'%':r.v+'<small> pts</small>';
+
+/* ---------- art ---------- */
+const GD='<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2ad"/><stop offset="1" stop-color="#b98a3c"/></linearGradient><linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39bff"/><stop offset="1" stop-color="#5b1fc4"/></linearGradient></defs>';
+const ART={
+ trophy:`<svg viewBox="0 0 200 200" aria-hidden="true">${GD}<ellipse cx="100" cy="186" rx="60" ry="8" fill="#000" opacity=".45"/><path d="M60 30h80v40a40 40 0 0 1-80 0z" fill="url(#gg)"/><path d="M60 40H38a22 22 0 0 0 26 34M140 40h22a22 22 0 0 1-26 34" fill="none" stroke="url(#gg)" stroke-width="8"/><rect x="92" y="108" width="16" height="34" fill="#b98a3c"/><rect x="66" y="142" width="68" height="16" rx="3" fill="url(#gg)"/><rect x="58" y="158" width="84" height="22" rx="4" fill="#2a1d44"/><path d="M76 38h10v34a20 20 0 0 1-10-10z" fill="#fff" opacity=".35"/></svg>`,
+ bat:`<svg viewBox="0 0 200 200" aria-hidden="true">${GD}<ellipse cx="104" cy="186" rx="54" ry="7" fill="#000" opacity=".45"/><g transform="rotate(-28 100 100)"><rect x="94" y="8" width="12" height="54" rx="6" fill="url(#pp)"/><path d="M80 62h40v104a14 14 0 0 1-14 14h-12a14 14 0 0 1-14-14z" fill="url(#gg)"/><path d="M86 70h6v96h-6z" fill="#fff" opacity=".3"/><rect x="80" y="96" width="40" height="10" fill="#5b1fc4" opacity=".7"/></g></svg>`,
+ shoes:`<svg viewBox="0 0 200 200" aria-hidden="true">${GD}<ellipse cx="100" cy="168" rx="80" ry="8" fill="#000" opacity=".45"/><path d="M24 150c0-26 12-52 30-60l30 18c18 10 52 14 76 18 14 2 22 10 22 24z" fill="url(#pp)"/><path d="M22 150h162v10a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="url(#gg)"/><path d="M60 100l14 10M70 92l14 10M80 86l14 10" stroke="#f6e2ad" stroke-width="4" stroke-linecap="round"/><g fill="#f6e2ad">${[40,62,84,106,128,150,170].map(x=>`<rect x="${x}" y="166" width="5" height="8" rx="1"/>`).join('')}</g></svg>`,
+ bag:`<svg viewBox="0 0 200 200" aria-hidden="true">${GD}<ellipse cx="100" cy="176" rx="82" ry="8" fill="#000" opacity=".45"/><rect x="18" y="70" width="164" height="98" rx="26" fill="url(#pp)"/><rect x="18" y="104" width="164" height="12" fill="#2a1d44" opacity=".6"/><path d="M70 70v-14a10 10 0 0 1 10-10h40a10 10 0 0 1 10 10v14" fill="none" stroke="url(#gg)" stroke-width="8"/><rect x="84" y="122" width="32" height="24" rx="4" fill="url(#gg)"/><path d="M30 84h60" stroke="#fff" opacity=".25" stroke-width="5" stroke-linecap="round"/></svg>`,
+ gear:`<svg viewBox="0 0 200 200" aria-hidden="true">${GD}<ellipse cx="100" cy="182" rx="66" ry="7" fill="#000" opacity=".45"/><path d="M60 40l-36 26 16 26 16-8v92h88V84l16 8 16-26-36-26c-6 12-20 18-40 18s-34-6-40-18z" fill="url(#pp)"/><path d="M84 40c4 8 10 12 16 12s12-4 16-12" fill="none" stroke="url(#gg)" stroke-width="6"/><rect x="76" y="96" width="48" height="8" rx="4" fill="url(#gg)"/></svg>`
+};
+
+/* ---------- views ---------- */
+const VIEWS=['fees','join','home','rankings','stats','player','scorecards','match','rewards','shop','locations','trial','coaching','coach'];
+function show(v){if(!VIEWS.includes(v))v='home';if(v==='coach'&&!S.coach)v='home';cur.view=v;
+  document.querySelectorAll('main[data-view]').forEach(m=>m.hidden=m.dataset.view!==v);
+  document.querySelectorAll('#nav a').forEach(a=>{const h=a.getAttribute('href').slice(1);a.toggleAttribute('aria-current',h===v||(v==='player'&&h==='stats')||(v==='match'&&h==='scorecards'))});
+  render();window.scrollTo(0,0)}
+function go(v){if(location.hash==='#'+v)show(v);else location.hash=v}
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'home'));
+function openPlayer(pid){cur.pid=pid;go('player')}
+function openMatch(mid){cur.mid=mid;go('match')}
+
+function render(){
+  const hasPrev=S.matches.some(m=>m.preview)||Object.values(S.players).some(p=>p.preview);
+  document.querySelectorAll('[data-prev]').forEach(e=>e.hidden=!hasPrev);$('homePreview').hidden=!hasPrev;
+  $('coachLink').hidden=!S.coach;
+  ({home:rHome,rankings:rRank,stats:rStats,player:rPlayer,scorecards:rMatches,match:rMatch,rewards:rRewards,shop:rShop,locations:rLoc,trial:rTrial,coaching:rCoaching,coach:rDesk,fees:rFees,join:rJoin}[cur.view]||rHome)()}
+
+const emptyMsg=t=>`<p class="mut">${S.state==='loading'?'Loading…':S.state==='off'?'Live results are not available in this view.':t}</p>`;
+
+function rHome(){
+  const done=counted().sort((a,b)=>String(b.date).localeCompare(String(a.date)));const m=done[0];
+  $('hLatest').innerHTML=m?`<div style="display:grid;gap:12px"><p class="sm mut">${fdate(m.date)} · ${esc(m.venue)} · ${esc(m.ageGroup)} ${esc(m.format)}</p><div class="score"><div><span>${esc(m.teamA)}</span><span class="num">${esc(m.scoreA)}</span></div><div><span>${esc(m.teamB)}</span><span class="num">${esc(m.scoreB)}</span></div></div><p style="font-weight:600">${esc(m.result)}</p><button class="morelink" data-match="${esc(m.id)}">Full scorecard →</button></div>`:emptyMsg('No verified matches yet.');
+  const tops=['batting','bowling','allround'].map(b=>{const r=BOARDS[b].calc({})[0];return r?`<button class="lead1" data-player="${esc(r.pid)}"><span class="r">1</span><span class="nm">${pname(r.pid)}<small>${BOARDS[b].label}</small></span><span class="v">${fmtV(b,r)}</span></button>`:''}).join('');
+  $('hTop').innerHTML=tops||emptyMsg('Rankings appear after the first verified match.');
+  $('hRewards').innerHTML=S.rewards.length?S.rewards.slice(0,3).map(r=>`<button class="lead1" data-reward="${esc(r.id)}"><span style="flex:none;width:44px">${ART[r.art]||ART.trophy}</span><span class="nm">${esc(r.title)}<small>Win: ${esc(r.prize)} · eligibility rules</small></span></button>`).join(''):emptyMsg('Rewards will be announced soon.');
+  $('hBranches').innerHTML=S.branches.length?S.branches.map(branchCard).join(''):emptyMsg('Branch details coming soon.');
+  $('hCoach').textContent=coachLine();
+  $('hPrograms').innerHTML=S.programs.length?S.programs.slice(0,4).map(progCard).join(''):emptyMsg('Program details coming soon.');
+  $('hShop').innerHTML=CATS.map(c=>`<a class="glass rw" href="#shop" style="text-decoration:none;color:inherit"><div class="art" style="aspect-ratio:16/9">${ART[c.art]}</div><div class="bd"><h3>${c.label}</h3><span class="mut sm">${S.products.filter(p=>p.cat===c.id).length||'Enquire for'} ${S.products.filter(p=>p.cat===c.id).length?'items':'stock'}</span></div></a>`).join('');
+}
+const coachLine=()=>{const a=S.academy;return a.coachName?`Head coach ${a.coachName}${a.credentials?' — '+a.credentials:''}.`:''};
+
+function rankFilterUI(el,f,opts){const sel=(k,l,vals)=>`<label>${l}<select data-f="${k}"><option value="">All</option>${vals.map(v=>`<option${f[k]===v?' selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
+  el.innerHTML=[sel('age','Age group',AGES.filter(a=>Object.values(S.players).some(p=>p.ageGroup===a))),opts.branch?sel('branch','Branch',S.branches.map(b=>b.name)):'' ,sel('season','Season',seasons()),sel('format','Format',uniq('format')),sel('venue','Venue',uniq('venue'))].join('')}
+function rRank(){
+  $('rankMode').hidden=cur.rmode!=='rank';$('recMode').hidden=cur.rmode!=='records';
+  $('modeTabs').querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.mode===cur.rmode));
+  $('refreshLine').textContent=S.meta.lastRefresh?`Leaderboards last refreshed ${fstamp(S.meta.lastRefresh)}.`:'';
+  $('rankTabs').innerHTML=Object.entries(BOARDS).map(([k,b])=>`<button class="tab" role="tab" data-board="${k}" aria-selected="${k===cur.rtab}">${b.label}</button>`).join('');
+  rankFilterUI($('rankFilters'),cur.f,{branch:true});
+  const b=BOARDS[cur.rtab];$('rankFilters').querySelectorAll('[data-f=season],[data-f=format],[data-f=venue]').forEach(s=>s.closest('label').hidden=!!b.playerOnly);
+  const rows=b.calc(cur.f);const top=rows[0];
+  $('rankOut').innerHTML=`<div class="fade">${top?`<div class="glass spot"><span class="big1">1</span><div><span class="k">${b.label} No. 1</span><h3 style="margin:6px 0">${pname(top.pid)}</h3><p class="mut sm">${esc(S.players[top.pid]?.ageGroup||'')} · ${esc(S.players[top.pid]?.branch||'')}</p><p class="sm" style="margin-top:6px">${top.sub}</p></div><div class="meas">${fmtV(cur.rtab,top)}<small>${cur.rtab==='allround'?'average percentile':cur.rtab==='active'?'attendance rate':cur.rtab==='fit'?'fitness score':'ranking points'}</small></div></div>`:''}
+  ${rows.length?`<div class="glass scroll"><table class="rk stack"><thead><tr><th>Rank</th><th>Player</th><th>Details</th><th class="n">${cur.rtab==='allround'?'Percentile':cur.rtab==='active'?'Attendance':cur.rtab==='fit'?'Score':'Points'}</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr data-player="${esc(r.pid)}"><td>${i+1}</td><td>${pname(r.pid,true)}</td><td class="sm mut">${r.sub}</td><td class="n num">${fmtV(cur.rtab,r)}</td><td><button class="linkbtn" data-breakdown="${i}">Breakdown</button></td></tr>`).join('')}</tbody></table></div>`:emptyMsg(cur.rtab==='allround'?`No player has ${S.P.arMinBat} innings batted and ${S.P.arMinBowl} bowled in one age group and format yet.`:'No qualifying players for these filters.')}</div>`;
+  cur.rows=rows;
+  const P=S.P;$('howPoints').innerHTML=`<div><dt>Batting</dt><dd>${P.run} point per run. +${P.b50} for 50–99 or +${P.b100} for 100+ in an innings, one bonus per innings.</dd></div><div><dt>Bowling</dt><dd>${P.wk} points per wicket, ${P.maiden} per maiden, +${P.fiveFor} for a five-wicket haul.</dd></div><div><dt>Fielding</dt><dd>${P.field} points per catch, stumping or run-out credited on the scorecard.</dd></div><div><dt>All-Rounders</dt><dd>Average of batting and bowling percentile ranks within the same age group and format. Needs ${P.arMinBat}+ innings batted and ${P.arMinBowl}+ bowled.</dd></div><div><dt>Most Fit</dt><dd>Score out of 100 from coach-approved, age-appropriate tests: 25 each for speed, agility, endurance and movement quality.</dd></div><div><dt>Most Active</dt><dd>${P.activePts} points per verified session. Ranked by attendance rate across branches, with at least ${P.activeMin} scheduled sessions in the period.</dd></div>`;
+  const sea=seasons()[0]||'';const ms=cur.rec==='season'?counted().filter(m=>String(m.date).startsWith(sea)):counted();
+  $('recTabs').querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.rec===cur.rec));
+  const A=Object.values(agg(ms));const rec=(k,l)=>{const r=A.filter(a=>a[k]>0).sort((x,y)=>y[k]-x[k]).slice(0,10);return `<div class="glass" style="padding:18px"><h3>${l}</h3><p class="xs mut" style="margin:4px 0 8px">${cur.rec==='season'?'Season '+esc(sea):'All time'} · raw totals</p>${r.length?r.map((a,i)=>`<button class="lead1" data-player="${esc(a.pid)}"><span class="r">${i+1}</span><span class="nm">${pname(a.pid,true)}</span><span class="v">${a[k]}</span></button>`).join(''):emptyMsg('No records yet.')}</div>`};
+  $('recOut').innerHTML=rec('runs','Most Runs')+rec('wk','Most Wickets')+rec('ct','Most Catches');
+}
+function breakdown(r){const P=S.P,a=r.a,t=cur.rtab;let rows=[];
+  if(t==='batting')rows=[[`${a.runs} runs × ${P.run}`,a.runs*P.run],[`${a.fifties} fifties × ${P.b50}`,a.fifties*P.b50],[`${a.hundreds} hundreds × ${P.b100}`,a.hundreds*P.b100]];
+  if(t==='bowling')rows=[[`${a.wk} wickets × ${P.wk}`,a.wk*P.wk],[`${a.md} maidens × ${P.maiden}`,a.md*P.maiden],[`${a.five} five-wicket hauls × ${P.fiveFor}`,a.five*P.fiveFor]];
+  if(t==='fielding')rows=[[`${a.ct} catches × ${P.field}`,a.ct*P.field],[`${a.st} stumpings × ${P.field}`,a.st*P.field],[`${a.ro} run-outs × ${P.field}`,a.ro*P.field]];
+  if(t==='allround')rows=[['Batting percentile',Math.round(r.bp)],['Bowling percentile',Math.round(r.wp)],['Average',r.v]];
+  const body=t==='fit'||t==='active'?`<p>${r.sub}</p>${t==='fit'?'<p class="mut sm" style="margin-top:8px">Test dates and individual results are in the player’s private area.</p>':''}`:`<table><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td class="n num">${x[1]}</td></tr>`).join('')}<tr><td style="font-weight:600">Total</td><td class="n num" style="font-weight:600">${r.v}</td></tr></tbody></table>${a?`<p style="margin-top:14px"><button class="linkbtn" data-player="${esc(r.pid)}">Open the matches behind these totals →</button></p>`:''}`;
+  modal(`<h3 id="mTitle">${pname(r.pid)} · ${BOARDS[t].label}</h3><div style="margin-top:14px">${body}</div>`)}
+
+function rStats(){const q=($('pSearch').value||'').toLowerCase();const A=agg(counted());
+  const list=Object.entries(S.players).filter(([id,p])=>{const n=(pShown(id)||S.coach)?p.name:'';return !q||[n,p.branch,p.ageGroup].join(' ').toLowerCase().includes(q)}).sort((x,y)=>(A[y[0]]?.runs||0)-(A[x[0]]?.runs||0));
+  $('pList').innerHTML=list.length?list.map(([id])=>{const a=A[id];return `<button class="glass" data-player="${esc(id)}">${pname(id,true)}<span class="mono sm mut" style="display:block;margin-top:8px">${a?`${a.m} M · ${a.runs} R · ${a.wk} W · ${a.ct} Ct`:'No verified matches yet'}</span></button>`}).join(''):emptyMsg('No players found.')}
+
+function rPlayer(){const id=cur.pid,p=S.players[id];if(!p){$('pOut').innerHTML=`<h2>Player Stats</h2><p class="mut" style="margin:12px 0">Choose a player to open their profile.</p><a class="btn" href="#stats">All players</a>`;return}
+  const a=agg(counted())[id]||{m:0,inn:0,runs:0,outs:0,balls:0,hs:0,ob:0,rc:0,wk:0,ct:0,st:0,ro:0,log:[]};
+  const form=a.log.slice().sort((x,y)=>String(y.date).localeCompare(String(x.date))).slice(0,5);
+  const ven={};for(const l of a.log){const v=ven[l.venue]??={m:0,r:0,w:0,ct:0};v.m++;v.r+=l.r;v.w+=l.w;v.ct+=l.f}
+  const priv=S.priv[id]||{};
+  $('pOut').innerHTML=`<p><a href="#stats" class="sm">← All players</a></p><div class="sechead" style="margin-top:14px"><div><h2>${pname(id)}</h2><p class="mut" style="margin-top:8px">${esc(p.ageGroup)} · ${esc(p.branch)} branch</p></div>${pShown(id)?`<button class="btn" data-sharep="${esc(id)}">Share profile</button>`:''}</div>
+  ${p.preview?'<p class="preview" style="margin-bottom:12px">Preview data: sample player.</p>':''}
+  <div class="stats">${[['Matches',a.m],['Innings',a.inn],['Runs',a.runs],['Average',avg(a)],['Strike rate',sr(a)],['Highest',a.hs+(a.hsNO?'*':'')],['Wickets',a.wk],['Overs',ov(a.ob)],['Economy',econ(a)],['Best bowling',best(a)],['Catches',a.ct]].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
+  <div style="margin-top:28px;display:grid;gap:10px"><h3>Recent form</h3><div class="form5">${form.length?form.map(l=>`<span class="${l.r>=50||l.w>=3?'hi':''}">${l.bat?l.r+(l.out?'':'*'):'dnb'}${l.ob?' · '+l.w+'/'+l.rc:''}</span>`).join(''):'<span class="mut sm" style="border:0;background:none">No matches yet</span>'}</div><p class="xs mut">Latest first. Runs (* not out) · wickets/runs conceded.</p></div>
+  <div class="twocol" style="margin-top:28px"><div><h3 style="margin-bottom:10px">Matches behind the totals</h3><div class="glass scroll"><table class="stack"><thead><tr><th>Date</th><th>Venue</th><th class="n">Bat</th><th class="n">Bowl</th><th class="n">Field</th></tr></thead><tbody>${a.log.length?a.log.slice().sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(l=>`<tr data-match="${esc(l.mid)}" style="cursor:pointer"><td>${fdate(l.date)}</td><td>${esc(l.venue)}</td><td class="n num">${l.bat?l.r+(l.out?'':'*')+' ('+l.b+')':'—'}</td><td class="n num">${l.ob?ov(l.ob)+'-'+l.rc+'-'+l.w:'—'}</td><td class="n num">${l.f||'—'}</td></tr>`).join(''):'<tr><td colspan="5" class="mut">No verified matches yet.</td></tr>'}</tbody></table></div></div>
+  <div><h3 style="margin-bottom:10px">By venue</h3><div class="glass scroll"><table><thead><tr><th>Venue</th><th class="n">M</th><th class="n">Runs</th><th class="n">Wkts</th></tr></thead><tbody>${Object.entries(ven).map(([v,x])=>`<tr><td>${esc(v)}</td><td class="n num">${x.m}</td><td class="n num">${x.r}</td><td class="n num">${x.w}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">—</td></tr>'}</tbody></table></div></div></div>
+  <div class="priv" style="margin-top:28px"><h3>Private player area</h3>${S.coach?`<p class="xs mut">Visible to coaches only. Coach feedback, fitness test results and attendance detail.</p>
+   <div class="fgrid"><label class="full">Coach feedback<textarea id="pv_fb">${esc(priv.feedback)}</textarea></label><label>Fitness test date<input id="pv_fd" type="date" value="${esc(priv.fitDate)}"></label><label>Fitness notes<input id="pv_fn" value="${esc(priv.fitNotes)}"></label><label class="full">Attendance detail<input id="pv_at" value="${esc(priv.attendance)}" placeholder="e.g. missed 2 Wednesday sessions in November"></label></div>
+   <div><button class="btn sm" data-savepriv="${esc(id)}">Save private notes</button> <span class="xs mut" id="pv_msg"></span></div>`:`<p class="mut sm">Coach feedback, fitness results and attendance detail are kept private. Ask your coach to walk you through them at the academy.</p>`}</div>`}
+
+function rMatches(){const f=cur.mf;const sel=(k,l,vals)=>`<label>${l}<select data-mf="${k}"><option value="">All</option>${vals.map(v=>`<option${f[k]===v?' selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
+  $('mFilters').innerHTML=sel('season','Season',seasons())+sel('venue','Venue',uniq('venue'))+sel('age','Age group',uniq('ageGroup'))+sel('format','Format',uniq('format'));
+  const list=S.matches.filter(m=>(m.verified||m.status==='fixture')&&(!f.season||String(m.date).startsWith(f.season))&&(!f.venue||m.venue===f.venue)&&(!f.age||m.ageGroup===f.age)&&(!f.format||m.format===f.format)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('mList').innerHTML=list.length?`<div class="glass scroll"><table class="stack"><thead><tr><th>Date</th><th>Match</th><th>Result</th><th>Venue</th><th>Group</th><th></th></tr></thead><tbody>${list.map(m=>`<tr><td>${fdate(m.date)}</td><td><b>${esc(m.teamA)}</b> <span class="num">${esc(m.scoreA)}</span><br><b>${esc(m.teamB)}</b> <span class="num">${esc(m.scoreB)}</span></td><td>${m.status==='fixture'?'<span class="badge ap">Fixture</span>':esc(m.result)}</td><td>${esc(m.venue)}</td><td>${m.competition?esc(m.competition)+'<br>':''}${esc(m.ageGroup)} · ${esc(m.format)}</td><td>${m.status==='fixture'?'':`<button class="linkbtn" data-match="${esc(m.id)}">Scorecard</button>`}${safeUrl(m.cricheroes)?` <a class="linkbtn" href="${safeUrl(m.cricheroes)}">CricHeroes ↗</a>`:''}</td></tr>`).join('')}</tbody></table></div>`:emptyMsg('No matches for these filters.')}
+
+function rMatch(){const m=S.matches.find(x=>x.id===cur.mid);if(!m){$('matchOut').innerHTML=`<h2>Scorecard</h2><p class="mut" style="margin:12px 0">Choose a match from the list.</p><a class="btn" href="#scorecards">All matches</a>`;return}
+  const perf=m.perf||[];const bat=perf.filter(p=>+p.balls||+p.runs||p.out),bowl=perf.filter(p=>+p.ob),fld=perf.filter(p=>+p.ct||+p.st||+p.ro);
+  $('matchOut').innerHTML=`<p><a href="#scorecards" class="sm">← All matches</a></p><h2 style="margin-top:14px">${esc(m.teamA)} v ${esc(m.teamB)}</h2><p class="mut" style="margin:8px 0 20px">${m.competition?esc(m.competition)+' · ':''}${fdate(m.date)} · ${esc(m.venue)} · ${esc(m.ageGroup)} · ${esc(m.format)}</p>
+  ${m.preview?'<p class="preview" style="margin-bottom:12px">Preview data: sample match.</p>':''}
+  <div class="glass" style="padding:20px;display:grid;gap:8px;max-width:560px"><div class="score"><div><span>${esc(m.teamA)}</span><span class="num">${esc(m.scoreA)}</span></div><div><span>${esc(m.teamB)}</span><span class="num">${esc(m.scoreB)}</span></div></div><p style="font-weight:600">${esc(m.result)}</p>${m.toss?`<p class="sm mut">Toss: ${esc(m.toss)}</p>`:''}${m.potm?`<p class="sm mut">Player of the match: ${esc(m.potm)}</p>`:''}${safeUrl(m.cricheroes)?`<a href="${safeUrl(m.cricheroes)}">Original CricHeroes scorecard ↗</a>`:'<p class="xs mut">Scored offline. Figures verified by the coach.</p>'}<p class="xs mut">Verified ${fstamp(m.verifiedAt)}</p></div>
+  <h3 style="margin:28px 0 10px">Academy batting</h3><div class="glass scroll"><table><thead><tr><th>Player</th><th class="n">R</th><th class="n">B</th><th class="n">SR</th><th></th></tr></thead><tbody>${bat.map(p=>`<tr data-player="${esc(p.pid)}" style="cursor:pointer"><td>${pname(p.pid)}</td><td class="n num">${+p.runs||0}${p.out?'':'*'}</td><td class="n num">${+p.balls||0}</td><td class="n num">${+p.balls?((+p.runs||0)/p.balls*100).toFixed(1):'—'}</td><td class="xs mut">${p.out?'out':'not out'}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">—</td></tr>'}</tbody></table></div>
+  <h3 style="margin:24px 0 10px">Academy bowling</h3><div class="glass scroll"><table><thead><tr><th>Player</th><th class="n">O</th><th class="n">M</th><th class="n">R</th><th class="n">W</th></tr></thead><tbody>${bowl.map(p=>`<tr data-player="${esc(p.pid)}" style="cursor:pointer"><td>${pname(p.pid)}</td><td class="n num">${ov(+p.ob)}</td><td class="n num">${+p.md||0}</td><td class="n num">${+p.rc||0}</td><td class="n num">${+p.wk||0}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">—</td></tr>'}</tbody></table></div>
+  ${fld.length?`<h3 style="margin:24px 0 10px">Fielding</h3><div class="glass scroll"><table><tbody>${fld.map(p=>`<tr data-player="${esc(p.pid)}" style="cursor:pointer"><td>${pname(p.pid)}</td><td class="num">${[+p.ct&&p.ct+' ct',+p.st&&p.st+' st',+p.ro&&p.ro+' run-out'].filter(Boolean).join(' · ')}</td></tr>`).join('')}</tbody></table></div>`:''}`}
+
+/* rewards */
+function rwProgress(r,pid){if(!pid)return null;const a=agg(counted())[pid];
+  if(r.metric==='fifty'){const hs=a?.hs||0;return hs>=50?{t:'Achieved: highest score '+hs,p:100}:{t:`Highest score ${hs} of 50`,p:hs/50*100}}
+  if(r.metric==='runs'){const t=+r.target||500,v=a?.runs||0;return {t:`${v} of ${t} career runs`,p:Math.min(100,v/t*100)}}
+  if(BOARDS[r.metric]){const rows=BOARDS[r.metric].calc({season:seasons()[0]||''});const i=rows.findIndex(x=>x.pid===pid);return i<0?{t:'Not ranked yet this season',p:0}:{t:`Currently No. ${i+1} in season ${BOARDS[r.metric].label.toLowerCase()}`,p:i===0?100:Math.max(5,100-i*12)}}
+  return null}
+function rRewards(){const sel=$('rwPlayer');const opts=Object.keys(S.players).filter(id=>pShown(id)||S.coach);
+  sel.innerHTML='<option value="">Choose a player</option>'+opts.map(id=>`<option value="${esc(id)}"${cur.rwp===id?' selected':''}>${S.coach||pShown(id)?esc(S.players[id].name):''} · ${esc(S.players[id].ageGroup)}</option>`).join('');
+  $('rwOut').innerHTML=S.rewards.length?S.rewards.map(r=>{const aw=(r.awards||[]).filter(x=>x.confirmed);const pr=rwProgress(r,cur.rwp);const mine=aw.find(x=>x.pid===cur.rwp);
+   return `<article class="glass rw"><div class="art">${ART[r.art]||ART.trophy}</div><div class="bd"><span class="badge ${mine?'aw':r.status==='approved'?'ap':''}">${mine?'Awarded':r.status==='approved'?'Approved by Shaan':'Concept · pending Shaan’s approval'}</span><h3>${esc(r.title)}</h3><p class="sm"><span class="mut">What you can win</span><br>${esc(r.prize)}</p>
+   ${pr?`<div style="display:grid;gap:6px"><span class="sm num">${esc(pr.t)}</span><div class="bar"><i style="width:${pr.p.toFixed(0)}%"></i></div></div>`:'<p class="xs mut">Choose a player above to see progress.</p>'}
+   ${aw.length?`<p class="xs mut">Awarded to ${aw.length} player${aw.length>1?'s':''}</p>`:''}
+   <div class="row"><button class="btn sm" data-reward="${esc(r.id)}">${mine?'Open your reward':'Eligibility rules'}</button></div></div></article>`}).join(''):emptyMsg('Rewards will be announced soon.')}
+function openReward(id){const r=S.rewards.find(x=>x.id===id);if(!r)return;const mine=(r.awards||[]).find(x=>x.confirmed&&x.pid===cur.rwp);
+  if(mine){const can=pShown(mine.pid);modal(`<div class="reveal"><div class="g" style="display:grid;gap:12px;position:relative;z-index:1"><span class="k" style="color:var(--gold2)">Earned reward</span><h3 id="mTitle" style="font-size:28px">${esc(r.prize)}</h3><p>${pname(mine.pid)} · ${esc(r.title)}</p><p class="sm mut">Presented ${fdate(mine.date)} by Coach Shaan</p><div style="width:140px">${ART[r.art]||ART.trophy}</div></div></div>
+   ${can?`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn gold" data-card="${esc(r.id)}">Save achievement card</button><button class="btn" data-copyshare="${esc(r.id)}">Copy share text</button></div><p class="xs mut" id="shareMsg" style="margin-top:8px"></p>`:'<p class="xs mut" style="margin-top:14px">Sharing opens once a guardian gives permission.</p>'}`);return}
+  modal(`<h3 id="mTitle">${esc(r.title)}</h3><p style="margin-top:8px"><span class="mut">Prize:</span> ${esc(r.prize)}</p><h3 style="font-size:16px;margin-top:18px">Eligibility rules</h3><p class="sm" style="margin-top:6px;white-space:pre-line">${esc(r.rules||'Rules to be confirmed by Coach Shaan.')}</p><p class="xs mut" style="margin-top:16px">${r.status==='approved'?'Approved by Coach Shaan.':'Concept reward, pending Coach Shaan’s approval.'} A reward shows as awarded only after Shaan confirms the gift and presentation date.</p>`)}
+function shareText(r,pid){return `${S.players[pid].name} earned "${r.prize}" at Limitless Cricket Academy for: ${r.title}. Try a Session at Limitless: ${location.origin}/#trial`}
+async function saveCard(r,pid){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#24113f');g.addColorStop(1,'#09070e');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  const rg=x.createRadialGradient(540,420,40,540,420,620);rg.addColorStop(0,'rgba(138,60,255,.55)');rg.addColorStop(1,'rgba(138,60,255,0)');x.fillStyle=rg;x.fillRect(0,0,1080,1350);
+  x.strokeStyle='#d8b26a';x.lineWidth=4;x.strokeRect(48,48,984,1254);
+  try{const im=new Image();im.src='/site/crest.webp';await im.decode();x.drawImage(im,420,120,240,280)}catch(e){}
+  x.textAlign='center';x.fillStyle='#f3dca4';x.font='600 34px Geist, sans-serif';x.fillText('EARNED AT LIMITLESS',540,500);
+  x.fillStyle='#f4f1f8';x.font='900 84px Archivo, sans-serif';wrap(x,r.prize,540,620,900,92);
+  x.font='500 40px Geist, sans-serif';x.fillStyle='#d9d2e6';wrap(x,r.title,540,820,880,52);
+  x.fillStyle='#f3dca4';x.font='700 54px Geist, sans-serif';x.fillText(S.players[pid].name,540,1000);
+  x.fillStyle='#a9a2b8';x.font='500 34px Geist, sans-serif';x.fillText('Try a Session at Limitless',540,1170);x.fillText(location.host,540,1220);
+  const blob=await new Promise(res=>c.toBlob(res,'image/png'));try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='limitless-achievement.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('shareMsg').textContent='Card saved.'}catch(e){$('shareMsg').textContent='The card was not saved.'}}
+function wrap(x,t,cx,y,w,lh){const ws=String(t).split(' ');let line='';for(const word of ws){const tt=line?line+' '+word:word;if(x.measureText(tt).width>w&&line){x.fillText(line,cx,y);line=word;y+=lh}else line=tt}x.fillText(line,cx,y)}
+
+/* shop, locations, coaching */
+const CATS=[{id:'bats',label:'Bats',art:'bat'},{id:'shoes',label:'Shoes',art:'shoes'},{id:'bags',label:'Kit bags',art:'bag'},{id:'gear',label:'Academy gear',art:'gear'}];
+function rShop(){$('shopOut').innerHTML=CATS.map(c=>{const items=S.products.filter(p=>p.cat===c.id);return `<section><h3 style="font-size:24px;margin-bottom:14px">${c.label}</h3><div class="gear">${items.length?items.map(p=>`<article class="glass rw"><div class="art">${ART[c.art]}</div><div class="bd"><h3>${esc(p.name)}</h3><p class="num">${p.confirmed&&p.price?'₹'+Number(p.price).toLocaleString('en-IN'):'Price on request'}</p>${p.sizes?`<p class="sm mut">Sizes: ${esc(p.sizes)}</p>`:''}<p class="sm ${p.confirmed&&+p.stock>0?'':'mut'}">${p.confirmed?(+p.stock>0?`${+p.stock} in stock`:'Out of stock'):'Stock to be confirmed'}</p><div class="row"><button class="btn sm" data-form="product" data-item="${esc(p.name)}">Enquire</button></div></div></article>`).join(''):`<div class="glass card"><div class="art" style="background:none;display:block;width:120px">${ART[c.art]}</div><p class="mut sm">${c.label} are being added. Tell us what you need and the academy will reply.</p><div><button class="btn sm" data-form="product" data-item="${c.label}">Send an enquiry</button></div></div>`}</div></section>`}).join('')}
+function branchCard(b){const maps=safeUrl(b.maps);return `<article class="glass card"><span class="badge ${b.status==='confirmed'?'ap':''}">${b.status==='confirmed'?'Open for trials':'Details being confirmed'}</span><h3>${esc(b.name)}</h3>${b.venue?`<p class="sm">${esc(b.venue)}</p>`:''}<p class="sm mut">${esc(b.address||'Address to be confirmed')}</p><p class="sm"><span class="mut">Training:</span> ${esc(b.times||'Monday to Friday, times to be confirmed')}</p>${b.programs?`<p class="sm"><span class="mut">Programs:</span> ${esc(b.programs)}</p>`:''}<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px"><button class="btn gold sm" data-trial="${esc(b.name)}">Book a Trial</button>${maps?`<a class="btn sm" href="${maps}">Open in Maps ↗</a>`:''}</div></article>`}
+function rLoc(){$('locOut').innerHTML=S.branches.length?S.branches.map(branchCard).join(''):emptyMsg('Branch details coming soon. Suggest your area below.')}
+function progCard(p){return `<article class="glass card"><h3>${esc(p.name)}</h3><p class="sm mut">${esc(p.desc)}</p>${p.schedule?`<p class="sm"><span class="mut">When:</span> ${esc(p.schedule)}</p>`:''}<p class="sm"><span class="mut">Fees:</span> ${esc(p.fee||'On request')}</p><div style="margin-top:auto;padding-top:6px"><button class="btn sm" data-form="${p.kind==='application'?'application':'program'}" data-item="${esc(p.name)}">${p.kind==='application'?'Apply to coach':'Enquire'}</button></div></article>`}
+function rCoaching(){$('coachCred').textContent=coachLine()||'Programs for every stage, from first-time players to coaches.';$('progOut').innerHTML=S.programs.length?S.programs.map(progCard).join(''):emptyMsg('Program details coming soon.')}
+
+/* fees */
+const ord=n=>{n=+n;const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+const rupee=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function termPrice(p,t){const m=+p.monthly||0;if(!m)return null;const d=t===3?+S.fee.d3||0:t===6?+S.fee.d6||0:0;const full=m*t;return {total:Math.round(full*(1-d/100)),save:Math.round(full*d/100)}}
+function setSeg(seg,i){seg.style.setProperty('--i',i);seg.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+cur.term=1;cur.jterm=1;
+function rFees(){const t=cur.term;
+  $('planOut').innerHTML=S.plans.length?S.plans.map(p=>{const pr=termPrice(p,t);return `<article class="glass plan"><h3>${esc(p.name)}</h3><p class="sm mut">${esc(p.who||'')}</p>
+   <div class="tick" style="margin-top:6px">${pr?`<div class="price">${rupee(pr.total)}<small> ${t===1?'/ month':'for '+t+' months'}</small></div>${pr.save?`<span class="save">You save ${rupee(pr.save)}</span>`:''}`:'<div class="price" style="font-size:22px">Fee to be confirmed</div>'}</div>
+   <div style="margin-top:auto;padding-top:10px"><button class="btn gold sm" data-join="${esc(p.id)}">Join this batch</button></div></article>`}).join(''):emptyMsg('Batch fees will be listed here soon.');
+  const F=S.fee;$('feeRules').innerHTML=`<div><span class="xs mut">Fees due</span><b>By the ${ord(F.dueDay)}</b></div><div><span class="xs mut">Friendly reminder</span><b>After the ${ord(F.lateDay)}</b></div><div><span class="xs mut">Training pauses</span><b>After the ${ord(F.pauseDay)} if unpaid</b></div>`}
+function rJoin(){const keep=(id,html)=>{const el=$(id),v=el.value;el.innerHTML=html;if(v)el.value=v};
+  keep('j_age','<option value="">Choose</option>'+AGES.map(a=>`<option>${a}</option>`).join(''));
+  keep('j_branch','<option value="">Choose</option>'+S.branches.map(b=>`<option>${esc(b.name)}</option>`).join(''));
+  keep('j_plan','<option value="">Choose</option>'+S.plans.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''));
+  if(cur.joinPlan){$('j_plan').value=cur.joinPlan;cur.joinPlan=null}
+  if(cur.trialPrefill){const t=cur.trialPrefill;$('j_name').value=t.name||'';$('j_phone').value=t.phone||'';$('j_player').value=t.player||'';if(AGES.includes(t.age))$('j_age').value=t.age;if(S.branches.some(b=>b.name===t.loc))$('j_branch').value=t.loc;cur.trialPrefill=null}
+  const F=S.fee;$('j_agreeText').textContent=`I agree to pay fees by the ${ord(F.dueDay)} of every month. Training pauses after the ${ord(F.pauseDay)} if fees are unpaid.`;joinAmt()}
+function joinAmt(){const p=S.plans.find(x=>x.id===$('j_plan').value),t=cur.jterm,pr=p&&termPrice(p,t);$('j_amt').textContent=p?(pr?`${rupee(pr.total)} ${t===1?'per month':'for '+t+' months'}${pr.save?' · you save '+rupee(pr.save):''}`:'Fee to be confirmed by the academy'):''}
+$('joinForm').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim(),err=$('j_err');err.textContent='';
+  const miss=[['j_name','your name'],['j_phone','a phone number'],['j_player','the player’s name'],['j_age','an age group'],['j_plan','a batch']].filter(([id])=>!v(id));
+  if(miss.length){err.textContent='Please add '+miss.map(x=>x[1]).join(', ')+'.';$(miss[0][0]).focus();return}
+  if(!/^[+\d][\d\s-]{7,}$/.test(v('j_phone'))){err.textContent='Please enter a phone number we can call or WhatsApp.';return}
+  if(!$('j_agree').checked){err.textContent='Please tick the fees agreement to continue.';return}
+  const p=S.plans.find(x=>x.id===v('j_plan')),t=cur.jterm,pr=termPrice(p,t);$('j_btn').disabled=true;$('j_btn').textContent='Sending…';
+  try{const ref=await submit('join',{name:v('j_name'),phone:v('j_phone'),player:v('j_player'),age:v('j_age'),branch:v('j_branch'),batch:p.name,term:t===1?'Monthly':t+' months',amount:pr?rupee(pr.total):'to be confirmed',agreed:'yes'});
+    const link=safeUrl(t===1?p.payLink:t===3?p.payLink3:p.payLink6);$('joinForm').hidden=true;$('joinDone').hidden=false;
+    $('joinDone').innerHTML=`<div class="glass okbox"><span class="k">Welcome to Limitless</span><span class="ref">${ref}</span><p>${esc(v('j_player'))} is joining ${esc(p.name)}.</p>${link?`<p>Finish by setting up your payment. It takes under a minute.</p><div><a class="btn gold" href="${link}">${t===1?'Set up AutoPay':'Pay now'} ↗</a></div>`:'<p>The academy will WhatsApp you the payment link and confirm your start date.</p>'}</div>`}
+  catch(x){err.textContent=x.msg||'We couldn’t send this. Try again.'}finally{$('j_btn').disabled=false;$('j_btn').textContent='Join and continue'}});
+$('j_plan').addEventListener('change',joinAmt);
+const monthNow=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+cur.feeMonth=monthNow();cur.feeFilter='all';
+function feeState(pid,month){const d=S.feeStatus[pid+'_'+month];if(d)return d.status;const now=monthNow();if(month<now)return 'late';if(month>now)return 'due';return new Date().getDate()>(+S.fee.lateDay||10)?'late':'due'}
+function reminder(pid,month,st){const p=S.players[pid],pl=S.plans.find(x=>x.name===p.plan),[y,m]=month.split('-');const mn=new Date(+y,+m-1,1).toLocaleDateString('en-GB',{month:'long'});const link=pl&&safeUrl(pl.payLink)?pl.payLink:'';
+  return st==='late'?`Hi, ${p.name}'s ${mn} fees are still pending. Please pay by the ${ord(S.fee.pauseDay)} so training continues without a break.${link?' Link: '+link:''} Message us if you need any help. – Limitless Cricket Academy`:`Hi! A quick reminder that ${p.name}'s ${mn} fees are due by the ${ord(S.fee.dueDay)}.${link?' Pay here: '+link:''} Thank you for being part of Limitless! 🏏`}
+function deskFees(o){const m=cur.feeMonth,ids=Object.keys(S.players).sort((a,b)=>S.players[a].name.localeCompare(S.players[b].name));
+  const st=Object.fromEntries(ids.map(id=>[id,feeState(id,m)]));const n=k=>ids.filter(id=>st[id]===k).length;
+  const show=ids.filter(id=>cur.feeFilter==='all'||st[id]===cur.feeFilter);const IX={paid:0,due:1,late:2};
+  o.innerHTML=`<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:end;justify-content:space-between"><label style="width:200px">Month<input type="month" id="feeMonth" value="${m}"></label>
+   <div class="seg" id="feeFilt" style="--n:4;--i:${['all','paid','due','late'].indexOf(cur.feeFilter)}"><i></i>${[['all','All',ids.length],['paid','Paid',n('paid')],['due','Due',n('due')],['late','Late',n('late')]].map(([k,l,c])=>`<button data-ff="${k}" aria-pressed="${cur.feeFilter===k}">${l} <span class="num">${c}</span></button>`).join('')}</div></div>
+   <div class="ed" style="margin-top:18px">${show.length?show.map(id=>{const p=S.players[id],pl=S.plans.find(x=>x.name===p.plan);return `<div class="glass inb" style="grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px">
+     <div><b>${esc(p.name)}</b><span class="xs mut" style="display:block">${esc(p.plan||'No batch set')}${pl&&+pl.monthly?' · '+rupee(pl.monthly)+'/month':''}</span></div>
+     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><div class="seg st" data-v="${st[id]}" style="--n:3;--i:${IX[st[id]]}"><i></i>${['paid','due','late'].map(k=>`<button data-fs="${esc(id)}" data-k="${k}" aria-pressed="${st[id]===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>${st[id]!=='paid'?`<button class="btn sm" data-remind="${esc(id)}">Copy reminder</button>`:''}</div></div>`}).join(''):'<p class="mut">No players in this list.</p>'}</div>
+   <p class="xs mut" style="margin-top:14px">Players without a saved status show as Due until the ${ord(S.fee.lateDay)}, then Late. Tap Paid once a payment arrives. Set each player’s batch in the Players tab.</p>`}
+function deskPlans(o){const F=S.fee;o.innerHTML=`<div class="glass edrow"><h3>Fee rules</h3><div class="edgrid">${[['dueDay','Fees due by (day)'],['lateDay','Reminder after (day)'],['pauseDay','Training pauses after (day)'],['d3','3-month discount %'],['d6','6-month discount %']].map(([k,l])=>`<label>${l}<input type="number" min="0" data-fee="${k}" value="${esc(F[k])}"></label>`).join('')}</div><div><button class="btn sm" id="saveFee">Save rules</button> <span class="xs mut" id="feeMsg"></span></div></div>
+  <h3 style="margin:24px 0 12px">Batches and fees</h3><p class="xs mut" style="margin-bottom:12px">Paste the payment links from Razorpay or Cashfree. Leave a link empty and parents are told the academy will send it on WhatsApp.</p>
+  <div class="ed">${S.plans.map(d=>edRow('plans',d)).join('')}<div><button class="btn" data-add="plans">Add batch</button></div></div>`}
+
+/* trial */
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Mornings','Evenings'];
+function rTrial(){const loc=$('t_loc'),v=loc.value||cur.trialLoc||'';loc.innerHTML='<option value="">Choose</option>'+S.branches.map(b=>`<option${b.name===v?' selected':''}>${esc(b.name)}</option>`).join('')+`<option${v==='Not sure yet'?' selected':''}>Not sure yet</option>`;
+  if(!$('t_days').children.length)$('t_days').innerHTML=DAYS.map(d=>`<label><input type="checkbox" value="${d}">${d}</label>`).join('')}
+
+/* ---------- submissions ---------- */
+const refNo=()=>'LCA-'+Date.now().toString(36).toUpperCase().slice(-6);
+/* Requests open WhatsApp with the details filled in. Set the academy's WhatsApp number (country code, digits only, e.g. 9198xxxxxxxx) to switch this on. */
+const ACADEMY_WHATSAPP='';
+const KIND_LABEL={join:'Joining request',trial:'Trial request',program:'Coaching enquiry',application:'Coach application',product:'Shop enquiry',area:'Area suggestion',scorecard:'Scorecard submission'};
+async function submit(kind,data){if(!ACADEMY_WHATSAPP)throw {msg:'Online requests open soon. For now, message us on Instagram @limitlesscricket.academy.'};
+  const ref=refNo();const lines=[`${KIND_LABEL[kind]||kind} · ${ref}`,...Object.entries(data).filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`)];
+  window.open('https://wa.me/'+ACADEMY_WHATSAPP+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  return ref}
+$('trialForm').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();const err=$('t_err');err.textContent='';
+  const miss=[['t_name','your name'],['t_phone','a phone number'],['t_age','an age group'],['t_loc','a location']].filter(([id])=>!v(id));
+  const days=[...$('t_days').querySelectorAll('input:checked')].map(i=>i.value);
+  if(miss.length){err.textContent='Please add '+miss.map(x=>x[1]).join(', ')+'.';$(miss[0][0]).focus();return}
+  if(!/^[+\d][\d\s-]{7,}$/.test(v('t_phone'))){err.textContent='Please enter a phone number we can call or WhatsApp.';$('t_phone').focus();return}
+  if(!days.length){err.textContent='Please choose at least one day or time.';return}
+  $('t_btn').disabled=true;$('t_btn').textContent='Sending…';
+  try{cur.trialPrefill={name:v('t_name'),phone:v('t_phone'),player:v('t_player'),age:v('t_age'),loc:v('t_loc')};const ref=await submit('trial',{name:v('t_name'),rel:v('t_rel'),phone:v('t_phone'),email:v('t_email'),player:v('t_player'),age:v('t_age'),exp:v('t_exp'),loc:v('t_loc'),days:days.join(', '),note:v('t_note')});
+    $('trialForm').hidden=true;$('trialDone').hidden=false;$('trialDone').innerHTML=`<div class="glass okbox"><span class="k">Trial request received</span><span class="ref">${ref}</span><p>Thank you, ${esc(v('t_name'))}. The academy will confirm the session time for ${esc(v('t_loc'))} on the number you gave. Keep this reference if you contact us.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" id="t_join">Ready to join? Join now</button><button class="btn" id="t_again">Book another trial</button></div></div>`}
+  catch(x){err.textContent=x.msg||'We couldn’t send this. Try again.'}finally{$('t_btn').disabled=false;$('t_btn').textContent='Send trial request'}});
+
+const FORMS={
+ program:{t:'Coaching enquiry',f:[['name','Your name',1],['phone','Phone or WhatsApp',1],['player','Player’s name and age'],['goal','What would you like to work on?',0,'ta']]},
+ application:{t:'Coach application',f:[['name','Full name',1],['phone','Phone or WhatsApp',1],['email','Email'],['exp','Coaching and playing experience',1,'ta'],['certs','Certifications (e.g. BCCI, ICC, ASCA)'],['branch','Preferred branch'],['link','Link to CV or profile (optional)']]},
+ product:{t:'Shop enquiry',f:[['name','Your name',1],['phone','Phone or WhatsApp',1],['size','Size or specification'],['msg','Message',0,'ta']]},
+ area:{t:'Suggest an area',f:[['name','Your name',1],['phone','Phone or WhatsApp',1],['area','Area or locality you’d like',1],['age','Player age group']]},
+ scorecard:{t:'Submit a scorecard',intro:'Send a CricHeroes link or type the scorecard. A coach checks the figures and matches players to academy profiles before anything appears in rankings.',f:[['name','Scorer’s name',1],['phone','Phone or WhatsApp',1],['date','Match date',1,'date'],['teams','Teams (e.g. Limitless U14 v Kharadi CC)',1],['link','CricHeroes scorecard link'],['card','Or the scorecard (batting, bowling and fielding for academy players)',0,'ta']]}
+};
+function openForm(kind,item){const F=FORMS[kind];modal(`<h3 id="mTitle">${F.t}${item?' · '+esc(item):''}</h3>${F.intro?`<p class="sm mut" style="margin-top:8px">${F.intro}</p>`:''}<form id="mForm" class="fgrid" style="margin-top:16px" novalidate>${F.f.map(([k,l,r,ty])=>`<label class="full">${l}${r?' *':''}${ty==='ta'?`<textarea id="mf_${k}"></textarea>`:`<input id="mf_${k}" type="${ty||'text'}">`}</label>`).join('')}<p class="err full" id="mErr" role="alert"></p><div class="full" style="display:flex;gap:10px"><button class="btn gold" id="mSend">Send</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
+  $('mForm').addEventListener('submit',async e=>{e.preventDefault();const d={item:item||''};for(const [k,l,r] of F.f){d[k]=$('mf_'+k).value.trim();if(r&&!d[k]){$('mErr').textContent='Please fill in: '+l.replace(/ \(.*\)/,'')+'.';$('mf_'+k).focus();return}}
+   if(kind==='scorecard'&&!d.link&&!d.card){$('mErr').textContent='Add a CricHeroes link or type the scorecard.';return}
+   if(d.link&&!/^https:\/\//i.test(d.link)){$('mErr').textContent='The link should start with https://';return}
+   $('mSend').disabled=true;$('mSend').textContent='Sending…';
+   try{const ref=await submit(kind,d);$('mBox').innerHTML=`<div class="okbox" style="display:grid;gap:12px"><span class="k">Sent</span><span class="ref">${ref}</span><p>${kind==='scorecard'?'A coach will verify the figures before they count in rankings.':'Thank you. The academy will get back to you on the number you gave.'}</p><div><button class="btn" data-close>Close</button></div></div>`}
+   catch(x){$('mErr').textContent=x.msg||'We couldn’t send this. Try again.';$('mSend').disabled=false;$('mSend').textContent='Send'}})}
+function modal(html){$('mBox').innerHTML=`<div style="display:flex;justify-content:flex-end;margin:-8px -8px 0 0"><button class="linkbtn" data-close aria-label="Close" style="font-size:22px;color:var(--mut)">×</button></div>`+html;$('modal').hidden=false;document.body.style.overflow='hidden';$('mBox').querySelector('input,textarea,button')?.focus()}
+function closeModal(){$('modal').hidden=true;document.body.style.overflow=''}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+
+/* ---------- coach desk ---------- */
+const SCHEMA={
+ plans:{t:'Batches',f:[['name','Batch name'],['who','Who it’s for'],['monthly','Monthly fee (₹)','n'],['payLink','AutoPay link (https)'],['payLink3','3-month payment link (https)'],['payLink6','6-month payment link (https)'],['order','Order on page','n']]},
+ players:{t:'Players',f:[['name','Name'],['ageGroup','Age group',AGES],['branch','Branch','@branches'],['plan','Fee batch','@plans'],['publicOk','Guardian permission to publish name','ck'],['fit.speed','Speed /25','n'],['fit.agility','Agility /25','n'],['fit.endurance','Endurance /25','n'],['fit.movement','Movement /25','n'],['att.attended','Sessions attended','n'],['att.scheduled','Sessions scheduled','n'],['att.period','Attendance period']]},
+ branches:{t:'Branches',f:[['name','Branch name'],['venue','Venue'],['address','Address'],['maps','Maps link (https)'],['times','Training times'],['programs','Programs'],['status','Status',['pending','confirmed']]]},
+ rewards:{t:'Rewards',f:[['title','What to achieve'],['prize','What you can win'],['art','Picture',['trophy','bat','shoes','bag','gear']],['metric','Progress measure',['fifty','runs','batting','bowling','allround','fielding']],['target','Target (for runs)','n'],['status','Status',['concept','approved']],['rules','Eligibility rules','ta']]},
+ products:{t:'Shop',f:[['cat','Category',['bats','shoes','bags','gear']],['name','Product name'],['price','Price (₹)','n'],['sizes','Sizes'],['stock','Stock','n'],['confirmed','Price and stock confirmed','ck']]},
+ programs:{t:'Programs',f:[['name','Program'],['kind','Type',['program','application']],['desc','Description','ta'],['schedule','When'],['fee','Fees']]}
+};
+const DESK=[['inbox','Inbox'],['fees','Fees'],['plans','Batches and fee rules'],['match','Verify / add match'],['players','Players'],['branches','Branches'],['rewards','Rewards'],['products','Shop'],['programs','Programs'],['settings','Points and refresh']];
+const getp=(o,k)=>k.split('.').reduce((a,x)=>a?.[x],o);
+function setp(o,k,v){const ks=k.split('.');let t=o;for(const x of ks.slice(0,-1))t=t[x]??={};t[ks.at(-1)]=v}
+function rDesk(){if(!S.coach){$('deskOut').innerHTML='';return}
+  $('deskTabs').innerHTML=DESK.map(([k,l])=>`<button class="tab" role="tab" data-desk="${k}" aria-selected="${k===cur.desk}">${l}${k==='settings'&&refreshDue()?' · due':''}${k==='inbox'?` · ${S.inbox.filter(i=>i.status==='new').length}`:''}</button>`).join('');
+  const o=$('deskOut');
+  if(cur.desk==='inbox'){o.innerHTML=S.inbox.length?`<div class="ed">${S.inbox.map(i=>`<div class="glass inb"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc({join:'Joining request',trial:'Trial request',program:'Coaching enquiry',application:'Coach application',product:'Shop enquiry',area:'Area suggestion',scorecard:'Scorecard submission'}[i.kind]||i.kind)} · <span class="mono">${esc(i.ref)}</span></b><span class="xs mut">${fstamp(i.at)}</span></div><p class="sm">${Object.entries(i.data||{}).filter(([,v])=>v).map(([k,v])=>`<span class="mut">${esc(k)}:</span> ${esc(v)}`).join(' · ')}</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><select data-status="${esc(i.owner)}|${esc(i.ref)}" style="width:auto">${['new','contacted','done'].map(s=>`<option${i.status===s?' selected':''}>${s}</option>`).join('')}</select>${i.kind==='scorecard'?`<button class="btn sm" data-verify="${esc(i.ref)}">Verify this scorecard</button>`:''}</div></div>`).join('')}</div>`:'<p class="mut">No requests yet. Trial bookings, enquiries and scorecard submissions appear here.</p>';return}
+  if(cur.desk==='match'){deskMatch(o);return}
+  if(cur.desk==='fees'){deskFees(o);return}
+  if(cur.desk==='plans'){deskPlans(o);return}
+  if(cur.desk==='settings'){const P=S.P;o.innerHTML=`<div class="glass edrow"><h3>Leaderboard refresh</h3><p class="sm">${S.meta.lastRefresh?'Last refreshed '+fstamp(S.meta.lastRefresh)+'.':'Not refreshed yet.'} ${refreshDue()?'<b style="color:var(--gold2)">A refresh is due (every two days).</b>':''}</p><p class="xs mut">Rankings include matches verified up to the last refresh. Matches verified since then wait for the next one.</p><div><button class="btn gold sm" id="doRefresh">Refresh leaderboards now</button></div></div>
+   <div class="glass edrow" style="margin-top:14px"><h3>Points rules</h3><div class="edgrid">${Object.keys(DEF_PTS).map(k=>`<label>${{run:'Points per run',b50:'Bonus 50–99',b100:'Bonus 100+',wk:'Per wicket',maiden:'Per maiden',fiveFor:'Five-wicket bonus',field:'Per fielding credit',arMinBat:'All-rounder min. bat innings',arMinBowl:'All-rounder min. bowl innings',activePts:'Points per session',activeMin:'Min. scheduled sessions'}[k]}<input type="number" min="0" data-pt="${k}" value="${esc(P[k])}"></label>`).join('')}</div><div><button class="btn sm" id="savePts">Save points rules</button> <span class="xs mut" id="ptsMsg"></span></div></div>
+   <div class="glass edrow" style="margin-top:14px"><h3>Academy details</h3><div class="edgrid"><label>Head coach<input id="ac_name" value="${esc(S.academy.coachName)}"></label><label>Credentials<input id="ac_cred" value="${esc(S.academy.credentials)}"></label></div><div><button class="btn sm" id="saveAc">Save details</button></div></div>
+   ${S.matches.some(m=>m.preview)||Object.values(S.players).some(p=>p.preview)?`<div class="glass edrow" style="margin-top:14px"><h3>Preview data</h3><p class="sm mut">Sample players and matches are showing. Remove them once real scorecards are verified.</p><div><button class="btn sm" id="clearPrev">Remove preview data</button></div></div>`:''}`;return}
+  const sc=SCHEMA[cur.desk],list=cur.desk==='players'?Object.entries(S.players).map(([id,p])=>({id,...p})):S[cur.desk];
+  o.innerHTML=`<div class="ed">${list.map(d=>edRow(cur.desk,d)).join('')}<div><button class="btn" data-add="${cur.desk}">Add ${sc.t.toLowerCase().replace(/s$/,'')}</button></div></div>`}
+function edRow(col,d){const sc=SCHEMA[col];return `<form class="glass edrow" data-col="${col}" data-id="${esc(d.id||'')}"><div class="edgrid">${sc.f.map(([k,l,ty])=>{const v=getp(d,k)??'';
+   if(ty==='ck')return `<label class="ck"><input type="checkbox" data-k="${k}"${v?' checked':''}>${l}</label>`;
+   const opts=typeof ty==='string'&&ty[0]==='@'?S[ty.slice(1)].map(b=>b.name):Array.isArray(ty)?ty:null;
+   if(opts)return `<label>${l}<select data-k="${k}">${['',...opts].map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+   if(ty==='ta')return `<label style="grid-column:1/-1">${l}<textarea data-k="${k}">${esc(v)}</textarea></label>`;
+   return `<label>${l}<input data-k="${k}" ${ty==='n'?'type="number" min="0"':''} value="${esc(v)}"></label>`}).join('')}</div>
+   ${col==='rewards'&&d.id?`<div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><b class="sm">Confirmed awards</b>${(d.awards||[]).map(a=>`<span class="sm">${pname(a.pid)} · presented ${fdate(a.date)}</span>`).join('')||'<span class="xs mut">None yet</span>'}<div class="edgrid"><label>Player<select data-aw="pid"><option value=""></option>${Object.entries(S.players).map(([id,p])=>`<option value="${esc(id)}">${esc(p.name)}</option>`).join('')}</select></label><label>Presentation date<input type="date" data-aw="date"></label></div><div><button type="button" class="btn sm" data-award="${esc(d.id)}">Confirm award and date</button></div></div>`:''}
+   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn gold sm">Save</button>${d.id?`<button type="button" class="btn sm" data-del="1">Delete</button>`:''}<span class="xs mut" data-msg></span></div></form>`}
+function refreshDue(){const t=S.meta.lastRefresh;return !t||Date.now()-new Date(t).getTime()>2*864e5}
+function deskMatch(o){const m=cur.editMatch||{date:todayStr(),status:'result',perf:[]};cur.editMatch=m;
+  const pl=Object.entries(S.players);const inp=(k,l,ty)=>`<label>${l}<input data-m="${k}" type="${ty||'text'}" value="${esc(m[k])}"></label>`;
+  o.innerHTML=`<div class="glass edrow"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="flex:1">Edit an existing match<select id="pickMatch"><option value="">New match</option>${S.matches.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<option value="${esc(x.id)}"${x.id===m.id?' selected':''}>${fdate(x.date)} · ${esc(x.teamA)} v ${esc(x.teamB)}</option>`).join('')}</select></label></div>
+  <div class="edgrid">${inp('date','Date','date')}<label>Status<select data-m="status"><option value="result"${m.status!=='fixture'?' selected':''}>Result</option><option value="fixture"${m.status==='fixture'?' selected':''}>Fixture</option></select></label>${inp('venue','Venue')}<label>Age group<select data-m="ageGroup">${['',...AGES].map(a=>`<option${a===m.ageGroup?' selected':''}>${a}</option>`).join('')}</select></label><label>Format<select data-m="format">${['','T20','30-over','One-day','Multi-day','Box cricket'].map(a=>`<option${a===m.format?' selected':''}>${a}</option>`).join('')}</select></label>${inp('teamA','Team A')}${inp('scoreA','Team A score')}${inp('teamB','Team B')}${inp('scoreB','Team B score')}${inp('competition','Competition')}${inp('result','Result')}${inp('toss','Toss')}${inp('potm','Player of the match')}${inp('cricheroes','CricHeroes link (https)')}</div>
+  <h3 style="font-size:16px">Academy player figures</h3><p class="xs mut">Match each line to the academy profile. Overs as 3.4 for three overs and four balls.</p>
+  <div class="scroll"><table class="perf"><thead><tr><th>Player</th><th>Runs</th><th>Balls</th><th>Out</th><th>Overs</th><th>Runs conc.</th><th>Wkts</th><th>Mdns</th><th>Ct</th><th>St</th><th>RO</th><th></th></tr></thead><tbody>${m.perf.map((p,i)=>`<tr data-i="${i}"><td><select data-p="pid" style="min-width:160px"><option value=""></option>${pl.map(([id,x])=>`<option value="${esc(id)}"${id===p.pid?' selected':''}>${esc(x.name)} · ${esc(x.ageGroup)}</option>`).join('')}</select></td>${['runs','balls'].map(k=>`<td><input data-p="${k}" type="number" min="0" value="${esc(p[k]??'')}" style="width:70px"></td>`).join('')}<td><input data-p="out" type="checkbox"${p.out?' checked':''} style="width:20px;min-height:0"></td><td><input data-p="ov" value="${p.ob?ov(+p.ob):''}" style="width:70px"></td>${['rc','wk','md','ct','st','ro'].map(k=>`<td><input data-p="${k}" type="number" min="0" value="${esc(p[k]??'')}" style="width:62px"></td>`).join('')}<td><button type="button" class="linkbtn" data-rmp="${i}">Remove</button></td></tr>`).join('')}</tbody></table></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn sm" id="addPerf">Add player line</button><button class="btn gold sm" id="saveMatch">Save as verified</button>${m.id?'<button class="btn sm" id="delMatch">Delete match</button>':''}<span class="xs mut" id="mMsg"></span></div></div>`}
+function readMatchForm(){const m=cur.editMatch;document.querySelectorAll('[data-m]').forEach(e=>m[e.dataset.m]=e.value.trim());
+  m.perf=[...document.querySelectorAll('.perf tbody tr')].map(tr=>{const q=k=>tr.querySelector(`[data-p="${k}"]`);const p={pid:q('pid').value,out:q('out').checked,ob:toBalls(q('ov').value)};for(const k of ['runs','balls','rc','wk','md','ct','st','ro'])p[k]=+q(k).value||0;return p})}
+async function dbw(fn,msgEl,ok){try{await fn();if(msgEl)msgEl.textContent=ok||'Saved'}catch(e){if(msgEl)msgEl.textContent='Not saved ('+(e.code||'error')+').'}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if('close' in d){closeModal();return}
+  if(d.term){cur.term=+d.term;setSeg($('termSeg'),[1,3,6].indexOf(cur.term));rFees();return}
+  if(d.jterm){cur.jterm=+d.jterm;setSeg($('joinSeg'),[1,3,6].indexOf(cur.jterm));joinAmt();return}
+  if(d.join){cur.joinPlan=d.join;cur.jterm=cur.term;setSeg($('joinSeg'),[1,3,6].indexOf(cur.jterm));go('join');return}
+  if(t.id==='t_join'){go('join');return}
+  if(d.ff){cur.feeFilter=d.ff;rDesk();return}
+  if(d.fs){const k=d.k,seg=t.closest('.seg');seg.dataset.v=k;setSeg(seg,['paid','due','late'].indexOf(k));const key=d.fs+'_'+cur.feeMonth,body={pid:d.fs,month:cur.feeMonth,status:k,at:new Date().toISOString()};S.feeStatus[key]=body;setTimeout(()=>{if(cur.desk==='fees')rDesk()},520);await dbw(()=>S.db.doc('feeStatus/'+key).set(body));return}
+  if(d.remind){const txt=reminder(d.remind,cur.feeMonth,feeState(d.remind,cur.feeMonth));try{await navigator.clipboard.writeText(txt);t.textContent='Copied ✓'}catch(x){modal(`<h3 id="mTitle">Reminder</h3><p class="sm mut" style="margin:8px 0">Copy this and send it on WhatsApp.</p><textarea readonly style="min-height:140px">${esc(txt)}</textarea>`)}return}
+  if(t.id==='saveFee'){const F={...S.fee};document.querySelectorAll('[data-fee]').forEach(i=>F[i.dataset.fee]=+i.value||0);await dbw(()=>S.db.doc('config/fees').set(F),$('feeMsg'));return}
+  if(d.go){go(d.go);return}
+  if(d.player){closeModal();openPlayer(d.player);return}
+  if(d.match){closeModal();openMatch(d.match);return}
+  if(d.reward){openReward(d.reward);return}
+  if(d.form){openForm(d.form,d.item);return}
+  if(d.formLink){e.preventDefault();openForm(d.formLink);return}
+  if(d.trial){cur.trialLoc=d.trial;$('t_loc').value='';go('trial');return}
+  if(d.board){cur.rtab=d.board;rRank();return}
+  if(d.mode){cur.rmode=d.mode;rRank();return}
+  if(d.rec){cur.rec=d.rec;rRank();return}
+  if(d.breakdown){e.stopPropagation();breakdown(cur.rows[+d.breakdown]);return}
+  if(d.sharep){const u=location.origin;try{await navigator.clipboard.writeText(`${S.players[d.sharep].name} at Limitless Cricket Academy. Try a Session at Limitless: ${u}/#trial`);t.textContent='Copied'}catch(x){t.textContent='Copy not available'}return}
+  if(d.copyshare){const r=S.rewards.find(x=>x.id===d.copyshare);try{await navigator.clipboard.writeText(shareText(r,cur.rwp));$('shareMsg').textContent='Share text copied.'}catch(x){$('shareMsg').textContent=shareText(r,cur.rwp)}return}
+  if(d.card){saveCard(S.rewards.find(x=>x.id===d.card),cur.rwp);return}
+  if(t.id==='t_again'){$('trialForm').reset();$('trialForm').hidden=false;$('trialDone').hidden=true;return}
+  if(d.desk){cur.desk=d.desk;rDesk();return}
+  if(d.savepriv){const v={feedback:$('pv_fb').value,fitDate:$('pv_fd').value,fitNotes:$('pv_fn').value,attendance:$('pv_at').value};await dbw(()=>S.db.doc('private/'+d.savepriv).set(v),$('pv_msg'));S.priv[d.savepriv]=v;return}
+  if(d.verify){const it=S.inbox.find(i=>i.ref===d.verify);cur.editMatch={date:it?.data?.date||todayStr(),status:'result',cricheroes:it?.data?.link||'',teamA:it?.data?.teams||'',perf:[],fromRef:d.verify};cur.desk='match';rDesk();return}
+  if(t.id==='addPerf'){readMatchForm();cur.editMatch.perf.push({});rDesk();return}
+  if(d.rmp){readMatchForm();cur.editMatch.perf.splice(+d.rmp,1);rDesk();return}
+  if(t.id==='saveMatch'){readMatchForm();const m=cur.editMatch;if(!m.date||!m.teamA||!m.teamB){$('mMsg').textContent='Add the date and both teams.';return}
+    if(m.cricheroes&&!/^https:\/\//i.test(m.cricheroes)){$('mMsg').textContent='The CricHeroes link should start with https://';return}
+    const id=m.id||'m'+Date.now().toString(36);const {id:_,fromRef,...body}=m;body.perf=body.perf.filter(p=>p.pid);body.verified=true;body.verifiedAt=new Date().toISOString();
+    await dbw(()=>S.db.doc('matches/'+id).set(body),$('mMsg'),'Saved and verified. It counts in rankings from the next refresh.');m.id=id;
+    if(fromRef)setStatus(fromRef,'done');return}
+  if(t.id==='delMatch'){if(t.dataset.sure){await dbw(()=>S.db.doc('matches/'+cur.editMatch.id).delete(),$('mMsg'),'Deleted');cur.editMatch=null;rDesk()}else{t.dataset.sure=1;t.textContent='Confirm delete'}return}
+  if(t.id==='doRefresh'){await dbw(()=>S.db.doc('config/meta').set({...S.meta,lastRefresh:new Date().toISOString()}));return}
+  if(t.id==='savePts'){const P={...S.P};document.querySelectorAll('[data-pt]').forEach(i=>P[i.dataset.pt]=+i.value||0);await dbw(()=>S.db.doc('config/points').set(P),$('ptsMsg'));return}
+  if(t.id==='saveAc'){await dbw(()=>S.db.doc('config/academy').set({...S.academy,coachName:$('ac_name').value.trim(),credentials:$('ac_cred').value.trim()}));return}
+  if(t.id==='clearPrev'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Confirm: remove all preview players and matches';return}t.disabled=true;
+    for(const m of S.matches.filter(x=>x.preview))await dbw(()=>S.db.doc('matches/'+m.id).delete());for(const [id,p] of Object.entries(S.players))if(p.preview)await dbw(()=>S.db.doc('players/'+id).delete());return}
+  if(d.add){const fresh=cur.desk==='players'?{}:{};$('deskOut').querySelector('.ed').insertAdjacentHTML('afterbegin',edRow(d.add,fresh));return}
+  if(d.award){const f=t.closest('form');const pid=f.querySelector('[data-aw=pid]').value,date=f.querySelector('[data-aw=date]').value;const msg=f.querySelector('[data-msg]');if(!pid||!date){msg.textContent='Choose a player and the presentation date.';return}
+    const r=S.rewards.find(x=>x.id===d.award);const {id,...body}=r;body.awards=[...(r.awards||[]),{pid,date,confirmed:true}];await dbw(()=>S.db.doc('rewards/'+id).set(body),msg,'Award confirmed');return}
+  if(d.del){const f=t.closest('form');if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Confirm delete';return}await dbw(()=>S.db.doc(f.dataset.col+'/'+f.dataset.id).delete(),f.querySelector('[data-msg]'),'Deleted');return}
+});
+async function setStatus(ref,status){const it=S.inbox.find(i=>i.ref===ref);if(!it)return;const d=S.db.doc('inbox/'+it.owner);const s=await d.get();if(!s.exists)return;const items=(s.data().items||[]).map(x=>x.ref===ref?{...x,status}:x);await dbw(()=>d.set({items}))}
+document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-col]');if(!f)return;e.preventDefault();const col=f.dataset.col;
+  const id=f.dataset.id||(col.slice(0,1)+Date.now().toString(36));const base=col==='players'?{...(S.players[id]||{})}:{...((S[col]||[]).find(x=>x.id===id)||{})};delete base.id;
+  f.querySelectorAll('[data-k]').forEach(i=>setp(base,i.dataset.k,i.type==='checkbox'?i.checked:i.type==='number'?(i.value===''?'':+i.value):i.value.trim()));
+  await dbw(()=>S.db.doc(col+'/'+id).set(base),f.querySelector('[data-msg]'));f.dataset.id=id});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.f!==undefined&&t.closest('#rankFilters')){cur.f[t.dataset.f]=t.value;rRank()}
+  if(t.dataset.mf!==undefined){cur.mf[t.dataset.mf]=t.value;rMatches()}
+  if(t.id==='rwPlayer'){cur.rwp=t.value;rRewards()}
+  if(t.id==='feeMonth'){cur.feeMonth=t.value||monthNow();rDesk()}
+  if(t.id==='pickMatch'){const m=S.matches.find(x=>x.id===t.value);cur.editMatch=m?JSON.parse(JSON.stringify(m)):null;rDesk()}
+  if(t.dataset.status){const [,ref]=t.dataset.status.split('|');setStatus(ref,t.value)}});
+document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-player],tr[data-match]');if(!tr||e.target.closest('button,a'))return;if(tr.dataset.player)openPlayer(tr.dataset.player);else openMatch(tr.dataset.match)});
+$('pSearch').addEventListener('input',rStats);
+
+/* ---------- data ---------- */
+show(location.hash.slice(1)||'home');
+let renderT=0;const later=()=>{clearTimeout(renderT);renderT=setTimeout(render,40)};
+const SITE_DATA={"branches": [{"id": "rahatani", "address": "Rahatani, Pimpri-Chinchwad. Exact address to be confirmed", "maps": "", "name": "Rahatani", "order": 1, "programs": "Junior batches ages 5–19, corporate players", "status": "pending", "times": "Monday to Friday, times to be confirmed", "venue": ""}, {"id": "hinjawadi", "address": "Hinjawadi Phase 1, Pune. Exact address to be confirmed", "maps": "", "name": "Hinjawadi Phase 1", "order": 2, "programs": "Junior batches ages 5–19", "status": "pending", "times": "Monday to Friday, times to be confirmed", "venue": ""}, {"id": "wakad", "address": "Match Day Arena, Wakad, Pune", "maps": "https://www.google.com/maps/search/?api=1&query=Match+Day+Arena+Wakad+Pune", "name": "Wakad", "order": 3, "programs": "Junior batches, special batch for ages 4–8", "status": "confirmed", "times": "Monday to Friday, times to be confirmed", "venue": "Match Day Arena, Wakad"}], "programs": [{"id": "group", "desc": "Age-group batches that build batting, bowling, fielding and match awareness, with regular match play.", "fee": "", "kind": "program", "name": "Group programs", "order": 1, "schedule": "Monday to Friday"}, {"id": "one", "desc": "One player, one coach. A plan built around your game, with video review of your technique.", "fee": "", "kind": "program", "name": "Personal 1:1 sessions", "order": 2, "schedule": "By appointment"}, {"id": "mindset", "desc": "Competitive Mindset Mastery with Coach Shaan: pressure, focus and match-day routines for serious players.", "fee": "", "kind": "program", "name": "Mindset and performance coaching", "order": 3, "schedule": "By application"}, {"id": "coachtrain", "desc": "For coaches who want to run sessions the Limitless way: planning, drills and player tracking.", "fee": "", "kind": "program", "name": "Coach training", "order": 4, "schedule": "Batches announced on Instagram"}, {"id": "apply", "desc": "Want to coach at Limitless? Tell us about your playing and coaching experience.", "fee": "", "kind": "application", "name": "Coach applications", "order": 5, "schedule": ""}], "rewards": [{"id": "fifty", "art": "trophy", "awards": [], "metric": "fifty", "order": 1, "prize": "Milestone trophy", "rules": "Score 50 or more in a single innings of a coach-verified match.\nOne trophy per player, for the first fifty only.\nAcademy matches and approved tournaments count; nets and practice games do not.", "status": "concept", "target": 50, "title": "Reach your first verified fifty"}, {"id": "batting", "art": "bat", "awards": [], "metric": "batting", "order": 2, "prize": "Cricket bat", "rules": "Be ranked No. 1 in the Batting ranking of your age group when the season closes.\nOnly coach-verified matches count.\nIf two players tie on points, more runs wins; if still tied, Coach Shaan decides.", "status": "concept", "title": "Finish No. 1 in season batting"}, {"id": "bowling", "art": "shoes", "awards": [], "metric": "bowling", "order": 3, "prize": "Cricket shoes", "rules": "Be ranked No. 1 in the Bowling ranking of your age group when the season closes.\nOnly coach-verified matches count.\nIf two players tie on points, more wickets wins; if still tied, the better economy wins.", "status": "concept", "title": "Finish No. 1 in season bowling"}, {"id": "allround", "art": "bag", "awards": [], "metric": "allround", "order": 4, "prize": "Kit bag", "rules": "Be ranked No. 1 in the All-Rounders ranking of your age group and format when the season closes.\nYou need at least three innings batted and three bowled.\nOnly coach-verified matches count.", "status": "concept", "title": "Finish No. 1 in season all-rounder rankings"}], "plans": [{"id": "group", "monthly": "", "name": "Group batch", "order": 1, "who": "Ages 5–19, Monday to Friday at all branches"}, {"id": "special", "monthly": "", "name": "Little Stars (ages 4–8)", "order": 2, "who": "Special batch at Match Day Arena, Wakad"}, {"id": "oneone", "monthly": "", "name": "Personal 1:1 coaching", "order": 3, "who": "One player, one coach, by appointment"}, {"id": "corporate", "monthly": "", "name": "Corporate players", "order": 4, "who": "Adult and corporate sessions"}], "products": [], "players": {"p01": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p02": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p03": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p04": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p05": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p06": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p07": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p08": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p09": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p10": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p11": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}, "p12": {"name": "Academy player", "ageGroup": "U11", "branch": "", "publicOk": false}}, "matches": [{"ageGroup": "U11", "competition": "Legends Trophy U-11 (League match)", "cricheroes": "https://cricheroes.com/scorecard/28506409/legends-trophy-u-11/limitless-cricket-academy-vs-sportive-cricket-academy/scorecard", "date": "2026-11-25", "format": "30-over", "perf": [{"balls": 16, "ct": 0, "md": 0, "ob": 0, "out": true, "pid": "p01", "rc": 0, "ro": 0, "runs": 0, "st": 0, "wk": 0}, {"balls": 3, "ct": 0, "md": 0, "ob": 0, "out": true, "pid": "p07", "rc": 0, "ro": 0, "runs": 0, "st": 0, "wk": 0}, {"balls": 13, "ct": 0, "md": 0, "ob": 6, "out": true, "pid": "p02", "rc": 9, "ro": 0, "runs": 5, "st": 0, "wk": 0}, {"balls": 5, "ct": 0, "md": 0, "ob": 12, "out": true, "pid": "p05", "rc": 9, "ro": 0, "runs": 0, "st": 0, "wk": 0}, {"balls": 13, "ct": 0, "md": 0, "ob": 0, "out": true, "pid": "p11", "rc": 0, "ro": 1, "runs": 15, "st": 0, "wk": 0}, {"balls": 1, "ct": 1, "md": 0, "ob": 24, "out": true, "pid": "p09", "rc": 20, "ro": 0, "runs": 0, "st": 0, "wk": 1}, {"balls": 1, "ct": 0, "md": 1, "ob": 12, "out": true, "pid": "p06", "rc": 6, "ro": 0, "runs": 0, "st": 0, "wk": 0}, {"balls": 58, "ct": 0, "md": 0, "ob": 18, "out": false, "pid": "p03", "rc": 19, "ro": 0, "runs": 38, "st": 0, "wk": 0}, {"balls": 2, "ct": 0, "md": 0, "ob": 13, "out": true, "pid": "p08", "rc": 6, "ro": 0, "runs": 0, "st": 0, "wk": 0}, {"balls": 17, "ct": 0, "md": 0, "ob": 18, "out": true, "pid": "p12", "rc": 13, "ro": 0, "runs": 6, "st": 0, "wk": 1}, {"balls": 34, "ct": 0, "md": 1, "ob": 24, "out": false, "pid": "p10", "rc": 20, "ro": 0, "runs": 8, "st": 0, "wk": 0}, {"balls": 0, "ct": 0, "md": 0, "ob": 12, "out": false, "pid": "p04", "rc": 16, "ro": 1, "runs": 0, "st": 0, "wk": 0}], "result": "Sportive Cricket Academy won by 7 wickets", "scoreA": "119/9 (30.0)", "scoreB": "120/3 (23.1)", "status": "result", "teamA": "Limitless Cricket Academy", "teamB": "Sportive Cricket Academy", "toss": "Limitless Cricket Academy won and chose to bat", "venue": "Lords of Mulshi, Pune", "verified": true, "verifiedAt": "2026-12-05T13:35:00.000Z", "id": "m1"}], "academy": {"coachName": "Shaan Shaikh", "credentials": "ICC, ASCA and CRIIIO certified"}, "fee": {"d3": 0, "d6": 0, "dueDay": 5, "lateDay": 10, "pauseDay": 15}, "points": {"activeMin": 5, "activePts": 5, "arMinBat": 3, "arMinBowl": 3, "b100": 25, "b50": 10, "field": 10, "fiveFor": 15, "maiden": 5, "run": 1, "wk": 20}, "meta": {"lastRefresh": "2026-12-05T13:36:00.000Z"}};
+(()=>{const D=SITE_DATA,o=a=>(a||[]).slice().sort((x,y)=>(+x.order||9)-(+y.order||9));
+  S.branches=o(D.branches);S.programs=o(D.programs);S.rewards=o(D.rewards);S.plans=o(D.plans);S.products=D.products||[];
+  S.players=D.players||{};S.matches=D.matches||[];S.academy=D.academy||{};S.fee={...DEF_FEE,...D.fee};S.P={...DEF_PTS,...D.points};S.meta=D.meta||{};
+  S.state='ok';render()})();
+}
+</script>
+</body>
+</html>
